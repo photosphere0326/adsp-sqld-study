@@ -124,3 +124,5 @@ footer { border-top: 1px solid var(--line); padding: .6rem 0 max(1rem, env(safe-
 .data-sheet td, .data-sheet th { padding: .35rem .3rem; }
 .null-value { color: var(--muted); font-style: italic; }
 .question-data { margin-bottom: .6rem; }
+
+.round-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.1rem; }
