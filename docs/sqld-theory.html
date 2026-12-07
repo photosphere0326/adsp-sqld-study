@@ -31,14 +31,7 @@
 <section id="sample">
 <h2>SQLD 공통 예제 데이터</h2>
 <p><code>customers(customer_id)</code>에는 1, 2, 3, 4가 있습니다. 고객 3은 주문이 없습니다. 아래 주문 데이터는 이 사이트의 이론과 실전문제에 공통으로 쓰입니다.</p>
-<table><caption>orders</caption>
-<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead>
-<tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr>
-<tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr>
-<tr><td>303</td><td>2</td><td>NULL</td><td>WAIT</td></tr>
-<tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr>
-<tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr>
-<tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table>
+<div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div>
 </section>
 <section class="chapter" id="chapter-1"><p class="course">데이터 모델링의 이해</p><h2>1장 모델링과 관계</h2>
 <h3>모델을 읽는 세 관점</h3>
@@ -49,6 +42,10 @@
 <p>고객은 주문이 없거나 여러 건이고, 주문에는 고객 한 명이 필수라면 고객에서 주문은 0..N, 주문에서 고객은 1이다. 강의와 학생의 M:N 관계는 수강 엔터티를 사이에 두어 표현한다. 수강일과 성적은 강의와 학생의 조합에 속한다.</p>
 <h3>외부·개념·내부 스키마</h3>
 <p>상담원이 보는 고객 연락처 화면과 회계 담당자가 보는 미수금 화면은 서로 다른 외부 스키마다. 두 화면이 참조하는 조직 전체의 고객·주문 구조는 개념 스키마, 파일 배치나 접근 경로는 내부 스키마다. 인덱스를 바꿔도 논리 구조가 유지되는 성질이 물리적 데이터 독립성이다. 논리 구조를 바꾸어도 기존 사용자 뷰를 유지할 수 있으면 논리적 데이터 독립성이다.</p>
+<h3>엔터티를 분류하기 전에 질문의 축 정하기</h3>
+<p>도서 대여 업무에서 ‘실물 도서’는 손에 잡히므로 유형 엔터티, ‘회원 등급’은 규칙으로 정의하므로 개념 엔터티, ‘대여’는 업무가 일어난 사실을 담으므로 사건 엔터티로 볼 수 있다. 이 구분은 대상의 성격에 관한 것이다.</p>
+<p>발생·의존 관계를 물으면 <strong>기본·중심·행위 엔터티</strong>라는 다른 축을 쓴다. 회원은 대여 없이 등록할 수 있고, 대여는 회원과 도서를 연결하는 업무의 중심이며, 연장 이력은 대여 뒤에 쌓인다. 이 모델에서 대여는 사건이면서 중심 엔터티가 될 수 있다. 지문의 업무 규칙을 먼저 정하고 분류한다.</p>
+<p><a href="https://codejinjinh.tistory.com/17">SQLD 공부일지 · 엔터티</a></p>
 <div class="note"><h3>모델에서 한 행의 의미</h3>
 <p>주문상세의 한 행을 ‘주문 한 건에 포함된 상품 한 종류’로 정의한다면 주문번호와 상품번호 조합으로 행을 식별할 수 있다. 같은 상품을 별도 행으로 여러 번 허용한다면 상세순번 등 추가 식별 기준을 설계한다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-1">관련 문제 풀기</a></p></section>
@@ -92,6 +89,14 @@ FROM orders WHERE order_id IN (301, 303)
 ORDER BY order_id;</code></pre>
 <h3>합산 전후에 NULL이 달라지는 경우</h3>
 <p>두 행의 (상품액, 배송비)가 (100, 10), (50, NULL)이라고 하자. <code>SUM(상품액 + 배송비)</code>에서는 둘째 행의 덧셈 전체가 NULL이므로 110이다. <code>SUM(상품액) + SUM(배송비)</code>는 150 + 10 = 160이다. 배송비 미입력을 무료 배송으로 간주한다는 규칙이 있다면 <code>SUM(상품액 + COALESCE(배송비, 0))</code>도 160이다.</p>
+<h3>COUNT 안에 넣은 0의 의미</h3>
+<p>결제된 주문만 세려고 아래 세 식을 실행했다. CASE에 ELSE가 없으면 조건이 거짓인 행은 NULL이다. COUNT는 NULL을 건너뛰지만 숫자 0은 센다.</p>
+<pre><code>SELECT COUNT(CASE WHEN status = 'PAID' THEN 1 END) AS a,
+       COUNT(CASE WHEN status = 'PAID' THEN 1 ELSE 0 END) AS b,
+       SUM(CASE WHEN status = 'PAID' THEN 1 ELSE 0 END) AS c
+FROM orders;</code></pre>
+<p>공통 표의 결과는 <strong>4, 6, 4</strong>다. 두 번째 식에서는 WAIT와 CANCEL도 값 0을 가지므로 총 여섯 행이 모두 집계된다. 만약 WHERE에서 입력 행을 전부 제외하면 GROUP BY 없는 이 쿼리는 한 행을 반환하고 값은 0, 0, NULL이 된다.</p>
+<p><a href="https://fromitot.tistory.com/90">from I to T · 함수와 조인</a></p>
 <div class="note"><h3>결과를 확인하기</h3>
 <p>301은 (301,70,H), 303은 (303,0,L)이다. CASE가 원래 NULL 금액을 비교해 ELSE로 간다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-4">관련 문제 풀기</a></p></section>
@@ -108,8 +113,12 @@ LEFT JOIN orders o ON c.customer_id = o.customer_id
   AND o.status = &#x27;PAID&#x27;
 GROUP BY c.customer_id
 ORDER BY c.customer_id;</code></pre>
-<h3>USING과 NATURAL JOIN에서 비교할 열</h3>
+<div id="join-result"><div class="data-sheet"><table><caption>ON에서 결제 주문을 연결한 직후</caption><thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td>1</td><td>301</td><td>PAID</td></tr><tr><td>1</td><td>302</td><td>PAID</td></tr><tr><td>2</td><td>304</td><td>PAID</td></tr><tr><td>3</td><td><span class="null-value">NULL</span></td><td><span class="null-value">NULL</span></td></tr><tr><td>4</td><td>306</td><td>PAID</td></tr></tbody></table></div><p>고객 3의 행에서 오른쪽 주문번호를 확인해 보자. COUNT(order_id)는 이 NULL을 건너뛴다.</p><div class="data-sheet"><table><caption>고객별 집계 결과</caption><thead><tr><th scope="col">customer_id</th><th scope="col">paid_n</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>1</td></tr></tbody></table></div></div><h3>USING과 NATURAL JOIN에서 비교할 열</h3>
 <p><code>JOIN ... USING (customer_id)</code>는 양쪽의 customer_id를 비교한다. Oracle의 <code>NATURAL JOIN</code>은 이름이 같은 열들을 모두 등가 조건으로 사용한다. 양쪽에 status도 있다면 고객번호가 일치해도 상태가 다른 행은 매칭되지 않는다. 문제에서 두 표의 열 이름을 먼저 표시해 두면 추가 조건을 놓치지 않는다.</p>
+<h3>전체 주문의 비율과 고객별 비율의 평균</h3>
+<p>주문 6건 중 결제 완료는 4건이다. 그런데 ‘고객별 결제 완료율의 평균’은 다른 질문이다. 주문이 있는 고객 1·2·4의 결제 완료율은 각각 2/2, 1/2, 1/2여서 고객별 평균은 2/3이다. 이 표에서는 세 고객의 주문 건수가 우연히 같아 전체 주문 기준 4/6과 일치한다.</p>
+<p>고객 1에게 결제 주문 한 건을 더했다고 가정해 보자. 고객별 평균은 (1 + 0.5 + 0.5)/3 = 2/3 그대로지만, 전체 주문 기준은 5/7로 달라진다. 지문이 요구하는 분모가 <strong>고객</strong>인지 <strong>주문</strong>인지 정한 뒤 집계 단계를 고른다.</p>
+<p><a href="https://fromitot.tistory.com/90">from I to T · 함수와 조인</a></p>
 <div class="note"><h3>결과를 확인하기</h3>
 <p>공통 예제에서 (1,2), (2,1), (3,0), (4,1)이다. 고객 3도 보존된다. COUNT(*)로 바꾸면 고객 3의 NULL 확장 행이 세어져 1이 된다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-5">관련 문제 풀기</a></p></section>
@@ -153,6 +162,16 @@ FROM orders ORDER BY order_id;</code></pre>
 FROM orders
 WHERE amount IS NOT NULL
 ORDER BY amount, order_id;</code></pre><p>주문 301의 (by_value, by_row)는 (170, 100), 304는 (170, 170)이다. RANGE는 같은 값 70을 전부 포함한다. ROWS 쪽은 주문번호로 동점 순서를 정했으므로 301 시점에는 30 + 70까지만 더한다.</p>
+<h3>동점에서 달라지는 백분위와 누적 비율</h3>
+<p>공통 표에서 NULL을 제외한 금액 오름차순은 30, 70, 70, 90, 110이다. <code>PERCENT_RANK()</code>는 (RANK−1)/(행 수−1)로 계산하고 한 행뿐이면 0이다. <code>CUME_DIST()</code>는 현재 정렬값과 동점인 마지막 행까지의 누적 행 수를 전체 행 수로 나눈다.</p>
+<pre><code>SELECT order_id, amount,
+       PERCENT_RANK() OVER (ORDER BY amount) AS pr,
+       CUME_DIST() OVER (ORDER BY amount) AS cd
+FROM orders
+WHERE amount IS NOT NULL
+ORDER BY amount, order_id;</code></pre>
+<div class="data-sheet"><table><caption>금액 오름차순 · 백분위와 누적 비율</caption><thead><tr><th scope="col">order_id</th><th scope="col">amount</th><th scope="col">pr</th><th scope="col">cd</th></tr></thead><tbody><tr><td>302</td><td>30</td><td>0.0</td><td>0.2</td></tr><tr><td>301</td><td>70</td><td>0.25</td><td>0.6</td></tr><tr><td>304</td><td>70</td><td>0.25</td><td>0.6</td></tr><tr><td>305</td><td>90</td><td>0.75</td><td>0.8</td></tr><tr><td>306</td><td>110</td><td>1.0</td><td>1.0</td></tr></tbody></table></div><p>금액 70인 두 행은 모두 순위 2이므로 pr은 (2−1)/(5−1) = <strong>0.25</strong>다. 70 이하가 세 행이어서 cd는 <strong>0.60</strong>이다. 바깥 ORDER BY에만 order_id를 추가했으므로 출력 순서는 정해지지만 함수 안의 동점은 유지된다.</p>
+<p><a href="https://earthconquest.tistory.com/62">윈도 함수 학습 노트</a> · <a href="https://www.postgresql.org/docs/current/functions-window.html">PostgreSQL 함수 정의</a></p>
 <div class="note"><h3>결과를 확인하기</h3>
 <p>301부터 306까지 누적합은 70, 100, 100, 170, 260, 370이다. 303의 NULL은 합산에서 제외된다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-7">관련 문제 풀기</a></p></section>
@@ -168,6 +187,14 @@ FROM orders
 GROUP BY ROLLUP(customer_id, status)
 ORDER BY customer_id NULLS LAST,
          g, status;</code></pre><p>(고객, 상태) 조합은 5개, 고객은 3명, 총계는 1개이므로 9행이다. 고객 1은 PAID 주문 두 건이 한 상세 그룹에 들어간다. <code>g = 1</code>인 행은 고객 소계 세 행과 전체 총계 한 행이다. 두 종류를 구분하려면 <code>GROUPING(customer_id)</code>도 확인한다.</p>
+<h3>본인과 직속 상사를 한 줄에 표시하기</h3>
+<p><code>staff(id, boss_id)</code>에 (10, NULL), (20, 10), (30, 20)이 있다. 직원과 직속 상사를 나란히 표시하려면 같은 표에 역할별 별칭을 붙인다. 조인 조건에서 어느 쪽이 사원의 상사 번호인지 먼저 찾는다.</p>
+<pre><code>SELECT worker.id, boss.id AS manager
+FROM staff worker
+LEFT JOIN staff boss ON boss.id = worker.boss_id
+ORDER BY worker.id;</code></pre>
+<p>결과는 (10, NULL), (20, 10), (30, 20)이다. INNER JOIN으로 바꾸면 최상위 직원 10이 사라진다. 한 번의 셀프 조인은 한 단계만 연결하므로, 이 결과에서 직원 30의 직속 상사는 20이다. 깊이를 모르는 전체 지휘 계통을 조회할 때는 계층형 질의를 고려한다.</p>
+<p><a href="https://f1rstf1y9.tistory.com/165">셀프 조인과 계층형 질의 학습 노트</a></p>
 <div class="note"><h3>작은 조직도</h3>
 <p>id,parent_id가 (1,NULL),(2,1),(3,1),(4,2)일 때 1을 시작점으로 내려가면 1의 LEVEL은 1, 2와 3은 2, 4는 3이다. 2에서 시작하면 2와 4만 조회되고 2의 LEVEL은 1이 된다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-8">관련 문제 풀기</a></p></section>
@@ -200,6 +227,17 @@ ORDER BY customer_id;</code></pre><p>결과는 (1, 2, 0), (2, 1, 1), (4, 1, 0)�
 <p>PRIMARY KEY는 유일성과 필수값, FOREIGN KEY는 참조 무결성, UNIQUE는 유일성, NOT NULL은 필수값을 제약한다. CHECK는 평가가 FALSE인 값을 막는다. 금액은 0 이상이면서 반드시 있어야 한다면 CHECK(amount &gt;= 0)와 NOT NULL을 함께 선언한다.</p>
 <h3>MERGE에서 행의 존재를 판단하는 시점</h3>
 <p>주문 원본에 (301, 75), (307, 50)이 들어왔다고 하자. 주문번호로 대상 표와 매칭해 <code>WHEN MATCHED THEN UPDATE</code>를 적용하면 기존 301의 금액이 바뀐다. <code>WHEN NOT MATCHED THEN INSERT</code>는 307을 추가한다. ON은 대상 행과 원본 행이 같은 주문인지 정하는 조건이다. UPDATE에 추가한 조건이 거짓이어도 이미 매칭된 행을 INSERT 분기로 보내지는 않는다.</p>
+<h3>MERGE 구문에서 건너뛰는 행 추적하기</h3>
+<p>Oracle 예제다. 대상 주문은 공통 표를 쓰고, <code>incoming(order_id, amount)</code>에는 (301,60), (307,50)이 각각 한 번 들어 있다고 가정한다. 기존 금액보다 큰 값만 갱신한다.</p>
+<pre><code>MERGE INTO orders o
+USING incoming i
+ON (o.order_id = i.order_id)
+WHEN MATCHED THEN UPDATE SET o.amount = i.amount
+  WHERE i.amount &gt; o.amount
+WHEN NOT MATCHED THEN INSERT (order_id, customer_id, amount, status)
+  VALUES (i.order_id, 1, i.amount, 'WAIT');</code></pre>
+<p>301은 키가 일치하고 기존 금액 70이 더 크므로 갱신을 건너뛴다. 307은 키가 없어 신규 행이 생긴다. 총 7행이며 301의 금액은 70으로 유지된다. ON과 UPDATE의 WHERE가 각각 무엇을 판단하는지 나누어 읽는다.</p>
+<p><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html">Oracle 19c · MERGE</a></p>
 <div class="note"><h3>저장점 예제</h3>
 <p>자동 커밋이 꺼져 있을 때 INSERT → SAVEPOINT s → UPDATE → ROLLBACK TO s → COMMIT이면 INSERT만 확정된다. COMMIT 뒤에는 같은 트랜잭션의 변경을 ROLLBACK으로 취소할 수 없다.</p>
 </div><p><a href="#chapters">차례로</a> · <a href="sqld-practice.html#chapter-10">관련 문제 풀기</a></p></section>

@@ -114,3 +114,13 @@ footer { border-top: 1px solid var(--line); padding: .6rem 0 max(1rem, env(safe-
   .site-header, .reader-tools, .actions, footer { display: none; }
   .question, pre, .note { break-inside: avoid; }
 }
+
+/* Data grids retain their column boundaries when Safari enlarges text. */
+.data-sheet { max-width: 100%; min-width: 0; overflow-x: auto; margin: .85rem 0; padding: .55rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.data-sheet caption { padding: .15rem .28rem .4rem; }
+.data-sheet thead { background: var(--raised); }
+.data-sheet td + td, .data-sheet th + th, .data-sheet th + td { border-left: 1px solid var(--line); }
+.data-sheet tbody tr:last-child > * { border-bottom: none; }
+.data-sheet td, .data-sheet th { padding: .35rem .3rem; }
+.null-value { color: var(--muted); font-style: italic; }
+.question-data { margin-bottom: .6rem; }

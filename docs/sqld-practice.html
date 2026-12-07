@@ -34,14 +34,7 @@
 <section id="sample">
 <h2>SQLD 공통 예제 데이터</h2>
 <p><code>customers(customer_id)</code>에는 1, 2, 3, 4가 있습니다. 고객 3은 주문이 없습니다. 아래 주문 데이터는 이 사이트의 이론과 실전문제에 공통으로 쓰입니다.</p>
-<table><caption>orders</caption>
-<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead>
-<tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr>
-<tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr>
-<tr><td>303</td><td>2</td><td>NULL</td><td>WAIT</td></tr>
-<tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr>
-<tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr>
-<tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table>
+<div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div>
 </section>
 <form id="practice">
 <section id="course-1" data-section="데이터 모델링의 이해"><h2>데이터 모델링의 이해</h2>
@@ -118,7 +111,7 @@
 </section>
 <section id="course-2" data-section="SQL 기본 및 활용"><h2>SQL 기본 및 활용</h2>
 <article class="question" id="chapter-3"><fieldset id="q11" data-answer="4">
-<legend>11. <code>WHERE amount BETWEEN 70 AND 90</code>에 드는 주문번호는?</legend>
+<legend>11. <code>WHERE amount BETWEEN 70 AND 90</code>에 드는 주문번호는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q11" value="1"><span>1. 302, 306</span></label>
 <label><input type="radio" name="q11" value="2"><span>2. 305</span></label>
 <label><input type="radio" name="q11" value="3"><span>3. 301, 304</span></label>
@@ -146,14 +139,14 @@
 <label><input type="radio" name="q14" value="4"><span>4. ORDER BY</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> ORDER BY</p><p>논리 순서상 ORDER BY는 SELECT 뒤다. WHERE에서 식을 재사용하려면 보통 서브쿼리나 CTE를 활용한다.</p><p><a href="sqld-theory.html#chapter-3">관련 이론 · 3장</a></p></details></article>
 <article class="question"><fieldset id="q15" data-answer="4">
-<legend>15. <code>SELECT DISTINCT status FROM orders</code>의 결과 행 수는?</legend>
+<legend>15. <code>SELECT DISTINCT status FROM orders</code>의 결과 행 수는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q15" value="1"><span>1. 4</span></label>
 <label><input type="radio" name="q15" value="2"><span>2. 6</span></label>
 <label><input type="radio" name="q15" value="3"><span>3. 5</span></label>
 <label><input type="radio" name="q15" value="4"><span>4. 3</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 3</p><p>PAID, WAIT, CANCEL 세 종류다. DISTINCT는 선택한 값 조합의 반복을 제거한다.</p><p><a href="sqld-theory.html#chapter-3">관련 이론 · 3장</a></p></details></article>
 <article class="question" id="chapter-4"><fieldset id="q16" data-answer="2">
-<legend>16. <code>WHERE amount &lt;&gt; 70</code>에 남는 공통 예제 주문은?</legend>
+<legend>16. <code>WHERE amount &lt;&gt; 70</code>에 남는 공통 예제 주문은?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q16" value="1"><span>1. 301, 304</span></label>
 <label><input type="radio" name="q16" value="2"><span>2. 302, 305, 306</span></label>
 <label><input type="radio" name="q16" value="3"><span>3. 303</span></label>
@@ -188,47 +181,47 @@
 <label><input type="radio" name="q20" value="4"><span>4. SQL Server와 언제나 동일하게 동작한다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> NULL로 취급한다.</p><p>Oracle은 길이 0인 문자열을 NULL로 취급한다. 빈 문자열과 공백 문자 한 개는 서로 다르다.</p><p><a href="sqld-theory.html#chapter-4">관련 이론 · 4장</a></p></details></article>
 <article class="question" id="chapter-5"><fieldset id="q21" data-answer="1">
-<legend>21. <code>SELECT COUNT(*),COUNT(amount),COUNT(DISTINCT amount) FROM orders</code> 결과는?</legend>
+<legend>21. <code>SELECT COUNT(*),COUNT(amount),COUNT(DISTINCT amount) FROM orders</code> 결과는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q21" value="1"><span>1. (6, 5, 4)</span></label>
 <label><input type="radio" name="q21" value="2"><span>2. (5, 5, 4)</span></label>
 <label><input type="radio" name="q21" value="3"><span>3. (6, 6, 5)</span></label>
 <label><input type="radio" name="q21" value="4"><span>4. (6, 5, 5)</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> (6, 5, 4)</p><p>6행에서 amount NULL 1건을 빼면 5개다. 70이 중복되어 유효한 서로 다른 값은 4개다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
 <article class="question"><fieldset id="q22" data-answer="4">
-<legend>22. 공통 예제에서 <code>AVG(amount)</code>는?</legend>
+<legend>22. 공통 예제에서 <code>AVG(amount)</code>는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q22" value="1"><span>1. 370</span></label>
 <label><input type="radio" name="q22" value="2"><span>2. 70</span></label>
 <label><input type="radio" name="q22" value="3"><span>3. 약 61.67</span></label>
 <label><input type="radio" name="q22" value="4"><span>4. 74</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 74</p><p>유효한 금액 합 370을 NULL을 제외한 5건으로 나눈다. 6으로 나눈 값은 NULL을 0으로 대체한 평균이다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
 <article class="question"><fieldset id="q23" data-answer="3">
-<legend>23. <code>SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*)&gt;=2 ORDER BY customer_id</code>의 결과는?</legend>
+<legend>23. <code>SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*)&gt;=2 ORDER BY customer_id</code>의 결과는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q23" value="1"><span>1. 2, 4</span></label>
 <label><input type="radio" name="q23" value="2"><span>2. 1, 4</span></label>
 <label><input type="radio" name="q23" value="3"><span>3. 1, 2, 4</span></label>
 <label><input type="radio" name="q23" value="4"><span>4. 1, 2, 3, 4</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 1, 2, 4</p><p>orders의 고객 1·2·4는 각각 두 행이다. 금액이 NULL인 주문 303도 COUNT(*)에 포함된다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
 <article class="question"><fieldset id="q24" data-answer="1">
-<legend>24. customers를 orders에 고객번호로 LEFT JOIN한다. 필터가 없다면 행 수는?</legend>
+<legend>24. customers를 orders에 고객번호로 LEFT JOIN한다. 필터가 없다면 행 수는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q24" value="1"><span>1. 7</span></label>
 <label><input type="radio" name="q24" value="2"><span>2. 4</span></label>
 <label><input type="radio" name="q24" value="3"><span>3. 6</span></label>
 <label><input type="radio" name="q24" value="4"><span>4. 8</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 7</p><p>매칭 6행과 3번 고객의 NULL 확장 행 1개를 더한다. 고객별 한 행으로 줄이려면 따로 집계해야 한다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 7</p><p>매칭 6행과 3번 고객의 NULL 확장 행 1개를 더한다. 고객별 한 행으로 줄이려면 따로 집계해야 한다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p><div class="data-sheet"><table><caption>필터 없는 LEFT JOIN 결과</caption><thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th></tr></thead><tbody><tr><td>1</td><td>301</td></tr><tr><td>1</td><td>302</td></tr><tr><td>2</td><td>303</td></tr><tr><td>2</td><td>304</td></tr><tr><td>3</td><td><span class="null-value">NULL</span></td></tr><tr><td>4</td><td>305</td></tr><tr><td>4</td><td>306</td></tr></tbody></table></div></details></article>
 <article class="question"><fieldset id="q25" data-answer="1">
-<legend>25. LEFT JOIN의 오른쪽 PAID 조건을 ON에 두고 고객별 COUNT(o.order_id)를 계산한다. 고객 3의 값은?</legend>
+<legend>25. LEFT JOIN의 오른쪽 PAID 조건을 ON에 두고 고객별 COUNT(o.order_id)를 계산한다. 고객 3의 값은?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q25" value="1"><span>1. 0</span></label>
 <label><input type="radio" name="q25" value="2"><span>2. 1</span></label>
 <label><input type="radio" name="q25" value="3"><span>3. NULL</span></label>
 <label><input type="radio" name="q25" value="4"><span>4. 2</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 0</p><p>ON 조건으로 연결 가능한 주문을 제한하고 왼쪽 고객은 보존한다. COUNT(o.order_id)는 확장된 NULL을 제외한다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 0</p><p>ON 조건으로 연결 가능한 주문을 제한하고 왼쪽 고객은 보존한다. COUNT(o.order_id)는 확장된 NULL을 제외한다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p><div class="data-sheet"><table><caption>고객별 집계 결과</caption><thead><tr><th scope="col">customer_id</th><th scope="col">paid_n</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>1</td></tr><tr><td>3</td><td>0</td></tr><tr><td>4</td><td>1</td></tr></tbody></table></div></details></article>
 <article class="question"><fieldset id="q26" data-answer="2">
-<legend>26. LEFT JOIN 뒤 <code>WHERE o.status=&#x27;PAID&#x27;</code>를 두면 고객 3은?</legend>
+<legend>26. LEFT JOIN 뒤 <code>WHERE o.status=&#x27;PAID&#x27;</code>를 두면 고객 3은?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q26" value="1"><span>1. NULL 확장 행으로 조회된다.</span></label>
 <label><input type="radio" name="q26" value="2"><span>2. 조회되지 않는다.</span></label>
 <label><input type="radio" name="q26" value="3"><span>3. CANCEL 한 건으로 조회된다.</span></label>
 <label><input type="radio" name="q26" value="4"><span>4. PAID 한 건으로 조회된다.</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 조회되지 않는다.</p><p>고객 3의 o.status는 NULL이다. WHERE 비교가 UNKNOWN이어서 행이 제거된다. ON에 두었다면 왼쪽 고객이 보존된다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 조회되지 않는다.</p><p>고객 3의 o.status는 NULL이다. WHERE 비교가 UNKNOWN이어서 행이 제거된다. ON에 두었다면 왼쪽 고객이 보존된다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p><div class="data-sheet"><table><caption>WHERE로 결제 주문만 남긴 결과</caption><thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th></tr></thead><tbody><tr><td>1</td><td>301</td></tr><tr><td>1</td><td>302</td></tr><tr><td>2</td><td>304</td></tr><tr><td>4</td><td>306</td></tr></tbody></table></div></details></article>
 <article class="question"><fieldset id="q27" data-answer="3">
 <legend>27. 왼쪽 표에서 조인키 7이 2행, 오른쪽 표에서 키 7이 3행이다. 키 7의 등가 조인 결과 수는?</legend>
 <label><input type="radio" name="q27" value="1"><span>1. 5</span></label>
@@ -237,14 +230,14 @@
 <label><input type="radio" name="q27" value="4"><span>4. 2</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 6</p><p>각 왼쪽 행이 오른쪽 3행을 모두 만나므로 2×3=6이다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
 <article class="question" id="chapter-6"><fieldset id="q28" data-answer="2">
-<legend>28. 주문이 없는 고객을 찾는 <code>WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id)</code>의 결과는?</legend>
+<legend>28. 주문이 없는 고객을 찾는 <code>WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id)</code>의 결과는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q28" value="1"><span>1. 1, 2, 4</span></label>
 <label><input type="radio" name="q28" value="2"><span>2. 3</span></label>
 <label><input type="radio" name="q28" value="3"><span>3. 1, 2, 3, 4</span></label>
 <label><input type="radio" name="q28" value="4"><span>4. 결과 없음</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 3</p><p>고객 3에 대해서만 서브쿼리의 매칭 행이 없으므로 NOT EXISTS가 참이다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q29" data-answer="1">
-<legend>29. <code>WHERE amount NOT IN (70, NULL)</code>의 결과 행 수는?</legend>
+<legend>29. <code>WHERE amount NOT IN (70, NULL)</code>의 결과 행 수는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q29" value="1"><span>1. 0</span></label>
 <label><input type="radio" name="q29" value="2"><span>2. 5</span></label>
 <label><input type="radio" name="q29" value="3"><span>3. 4</span></label>
@@ -258,40 +251,40 @@
 <label><input type="radio" name="q30" value="4"><span>4. 항상 NULL이다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 오류가 발생한다.</p><p>스칼라 서브쿼리는 단일 값을 요구한다. Oracle에서 0행이면 NULL이지만 복수 행은 오류다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q31" data-answer="1">
-<legend>31. <code>SELECT customer_id FROM customers UNION ALL SELECT customer_id FROM orders</code>의 결과 행 수는?</legend>
+<legend>31. <code>SELECT customer_id FROM customers UNION ALL SELECT customer_id FROM orders</code>의 결과 행 수는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q31" value="1"><span>1. 10</span></label>
 <label><input type="radio" name="q31" value="2"><span>2. 7</span></label>
 <label><input type="radio" name="q31" value="3"><span>3. 4</span></label>
 <label><input type="radio" name="q31" value="4"><span>4. 6</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 10</p><p>UNION ALL은 4행과 6행을 그대로 합친다. UNION으로 바꾸면 고유 ID 네 개로 줄어든다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q32" data-answer="2">
-<legend>32. SQL Server에서 <code>SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders</code>의 결과는?</legend>
+<legend>32. SQL Server에서 <code>SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders</code>의 결과는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · customers</caption><thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q32" value="1"><span>1. 1, 2, 4</span></label>
 <label><input type="radio" name="q32" value="2"><span>2. 3</span></label>
 <label><input type="radio" name="q32" value="3"><span>3. 4</span></label>
 <label><input type="radio" name="q32" value="4"><span>4. 결과 없음</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 3</p><p>첫 번째 집합에는 있고 두 번째 집합에는 없는 값이다. INTERSECT를 쓰면 1, 2, 4가 된다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question" id="chapter-7"><fieldset id="q33" data-answer="4">
-<legend>33. NULL 금액을 제외하고 금액 내림차순일 때 금액 30인 주문의 RANK와 DENSE_RANK는?</legend>
+<legend>33. NULL 금액을 제외하고 금액 내림차순일 때 금액 30인 주문의 RANK와 DENSE_RANK는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q33" value="1"><span>1. (5, 5)</span></label>
 <label><input type="radio" name="q33" value="2"><span>2. (4, 5)</span></label>
 <label><input type="radio" name="q33" value="3"><span>3. (4, 4)</span></label>
 <label><input type="radio" name="q33" value="4"><span>4. (5, 4)</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> (5, 4)</p><p>값 110, 90, 70, 70 뒤의 30이다. RANK는 앞 행 수를, DENSE_RANK는 서로 다른 값 수준을 센다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> (5, 4)</p><p>값 110, 90, 70, 70 뒤의 30이다. RANK는 앞 행 수를, DENSE_RANK는 서로 다른 값 수준을 센다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p><div class="data-sheet"><table><caption>금액 내림차순 · 동점과 다음 등수</caption><thead><tr><th scope="col">order_id</th><th scope="col">amount</th><th scope="col">RANK</th><th scope="col">DENSE_RANK</th></tr></thead><tbody><tr><td>306</td><td>110</td><td>1</td><td>1</td></tr><tr><td>305</td><td>90</td><td>2</td><td>2</td></tr><tr><td>301</td><td>70</td><td>3</td><td>3</td></tr><tr><td>304</td><td>70</td><td>3</td><td>3</td></tr><tr><td>302</td><td>30</td><td>5</td><td>4</td></tr></tbody></table></div></details></article>
 <article class="question"><fieldset id="q34" data-answer="3">
-<legend>34. <code>LAG(amount) OVER(PARTITION BY customer_id ORDER BY order_id)</code>에서 주문 306의 결과는?</legend>
+<legend>34. <code>LAG(amount) OVER(PARTITION BY customer_id ORDER BY order_id)</code>에서 주문 306의 결과는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q34" value="1"><span>1. 70</span></label>
 <label><input type="radio" name="q34" value="2"><span>2. 110</span></label>
 <label><input type="radio" name="q34" value="3"><span>3. 90</span></label>
 <label><input type="radio" name="q34" value="4"><span>4. NULL</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 90</p><p>고객 4의 주문은 305와 306이다. 305의 금액 90이 306의 직전 금액이다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question"><fieldset id="q35" data-answer="3">
-<legend>35. 모든 주문을 order_id로 정렬하고 시작부터 현재 행까지 SUM을 계산한다. 주문 304의 누적합은?</legend>
+<legend>35. 모든 주문을 order_id로 정렬하고 시작부터 현재 행까지 SUM을 계산한다. 주문 304의 누적합은?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q35" value="1"><span>1. 200</span></label>
 <label><input type="radio" name="q35" value="2"><span>2. 70</span></label>
 <label><input type="radio" name="q35" value="3"><span>3. 170</span></label>
 <label><input type="radio" name="q35" value="4"><span>4. 260</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 170</p><p>301~304의 70+30+NULL+70이다. 집계 함수 SUM은 NULL을 제외한다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 170</p><p>301~304의 70+30+NULL+70이다. 집계 함수 SUM은 NULL을 제외한다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p><div class="data-sheet"><table><caption>주문 순서에 따른 누적합</caption><thead><tr><th scope="col">order_id</th><th scope="col">amount</th><th scope="col">running_sum</th></tr></thead><tbody><tr><td>301</td><td>70</td><td>70</td></tr><tr><td>302</td><td>30</td><td>100</td></tr><tr><td>303</td><td><span class="null-value">NULL</span></td><td>100</td></tr><tr><td>304</td><td>70</td><td>170</td></tr><tr><td>305</td><td>90</td><td>260</td></tr><tr><td>306</td><td>110</td><td>370</td></tr></tbody></table></div></details></article>
 <article class="question"><fieldset id="q36" data-answer="4">
 <legend>36. 동일한 고객 안에서 금액이 큰 한 건을 고른다. 금액 NULL 제외, 동점은 주문번호 오름차순일 때 적절한 방법은?</legend>
 <label><input type="radio" name="q36" value="1"><span>1. ORDER BY 없이 SELECT DISTINCT amount를 사용한다.</span></label>
@@ -300,7 +293,7 @@
 <label><input type="radio" name="q36" value="4"><span>4. 고객별 ROW_NUMBER를 계산하고 바깥 WHERE에서 1만 고른다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 고객별 ROW_NUMBER를 계산하고 바깥 WHERE에서 1만 고른다.</p><p>PARTITION BY customer_id로 순위를 고객별로 다시 매긴다. order_id를 추가해 동점을 결정한다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question"><fieldset id="q37" data-answer="3">
-<legend>37. 공통 예제에서 주문 301의 by_value와 by_row는 각각 얼마인가?</legend>
+<legend>37. 공통 예제에서 주문 301의 by_value와 by_row는 각각 얼마인가?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <pre><code>SELECT order_id, amount,
   SUM(amount) OVER (ORDER BY amount
     RANGE BETWEEN UNBOUNDED PRECEDING
@@ -324,7 +317,7 @@ ORDER BY amount, order_id;</code></pre>
 <label><input type="radio" name="q38" value="4"><span>4. 정렬을 생략하고 ROWNUM &gt; 3을 쓴다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 금액과 동점 기준을 내부에서 정렬하고 바깥에서 ROWNUM을 제한한다.</p><p>상위 N은 먼저 전체 대상의 순서를 정해야 한다. 같은 단계의 ROWNUM 선필터는 앞서 선택된 행만 정렬할 수 있다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question" id="chapter-8"><fieldset id="q39" data-answer="2">
-<legend>39. Oracle에서 다음 쿼리는 상세 그룹, 소계, 총계를 합쳐 몇 행을 반환하는가?</legend>
+<legend>39. Oracle에서 다음 쿼리는 상세 그룹, 소계, 총계를 합쳐 몇 행을 반환하는가?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <pre><code>SELECT customer_id, status,
        GROUPING(status) AS g, COUNT(*) AS n
 FROM orders
@@ -351,7 +344,7 @@ ORDER BY customer_id NULLS LAST,
 <label><input type="radio" name="q41" value="4"><span>4. 자식 행의 id</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 부모 행의 id</p><p>PRIOR가 적용된 표현식은 부모 행에서 평가된다. 부모 id를 현재 자식 행의 parent_id와 비교한다.</p><p><a href="sqld-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
 <article class="question" id="chapter-9"><fieldset id="q42" data-answer="3">
-<legend>42. Oracle에서 다음 결과의 (고객 2의 paid, 고객 2의 waiting, 전체 결과 행 수)는?</legend>
+<legend>42. Oracle에서 다음 결과의 (고객 2의 paid, 고객 2의 waiting, 전체 결과 행 수)는?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <pre><code>SELECT customer_id, paid, waiting
 FROM (
   SELECT customer_id, status FROM orders
@@ -374,7 +367,7 @@ ORDER BY customer_id;</code></pre>
 <label><input type="radio" name="q43" value="4"><span>4. XY104</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> XY104</p><p>시작부터 끝까지 영문 대문자 두 글자와 숫자 세 자리로 구성되어야 한다.</p><p><a href="sqld-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
 <article class="question"><fieldset id="q44" data-answer="1">
-<legend>44. <code>SUM(CASE WHEN status=&#x27;PAID&#x27; THEN 1 ELSE 0 END)</code>을 주문표 전체에 적용한 값은?</legend>
+<legend>44. <code>SUM(CASE WHEN status=&#x27;PAID&#x27; THEN 1 ELSE 0 END)</code>을 주문표 전체에 적용한 값은?</legend><details class="question-data"><summary>입력 표 보기</summary><div class="data-sheet"><table><caption>입력 · orders</caption><thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">amount</th><th scope="col">status</th></tr></thead><tbody><tr><td>301</td><td>1</td><td>70</td><td>PAID</td></tr><tr><td>302</td><td>1</td><td>30</td><td>PAID</td></tr><tr><td>303</td><td>2</td><td><span class="null-value">NULL</span></td><td>WAIT</td></tr><tr><td>304</td><td>2</td><td>70</td><td>PAID</td></tr><tr><td>305</td><td>4</td><td>90</td><td>CANCEL</td></tr><tr><td>306</td><td>4</td><td>110</td><td>PAID</td></tr></tbody></table></div></details>
 <label><input type="radio" name="q44" value="1"><span>1. 4</span></label>
 <label><input type="radio" name="q44" value="2"><span>2. 6</span></label>
 <label><input type="radio" name="q44" value="3"><span>3. 370</span></label>
