@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기출 복원 해설 | ADsP · SQLD 공부책</title>
+<link rel="stylesheet" href="study.css">
+
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html">ADsP · SQLD 공부책</a>
+<nav aria-label="시험별 자료">
+<a href="adsp-theory.html">ADsP 이론</a>
+<a href="sqld-theory.html">SQLD 이론</a>
+<a href="past-exams.html">기출 복원</a>
+</nav>
+</div>
+</header>
+<div class="hero">
+<div class="wrap reading">
+<h1>기출 복원 해설</h1>
+<p>최근 복원 회차를 시간 재서 풀고, 헷갈린 유형은 이론서에서 다시 확인할 수 있습니다.</p>
+</div>
+</div>
+<main class="wrap reading" id="content">
+<section class="toc"><h2>회차별 원자료</h2>
+<p>아래는 제3자가 응시 후기를 바탕으로 재구성한 비공식 자료입니다. 사이트에서 회차별 문제, 정답, 해설을 읽거나 CBT로 풀 수 있습니다.</p>
+</section>
+<section><h2>ADsP 제51회 복원문제</h2><p><a href="https://www.sqldpass.com/blog/past-exam/adsp-2026-51">문항·정답·해설 보기</a> · <a href="https://www.sqldpass.com/past-exams/1659">CBT로 풀기</a></p>
+<h3>대표 문항을 다시 푸는 법</h3>
+<details class="card"><summary>1번 · DIKW</summary><p>설명의 동사를 기준으로 분류한다. 기록에 맥락을 붙이는 단계와 여러 기록에서 규칙성을 발견하는 단계가 가장 헷갈린다.</p><p><a href="adsp-theory.html#chapter-1">관련 이론 · 1장</a></p></details>
+<details class="card"><summary>4번 · 기업의 데이터 활용</summary><p>자원 전체를 통합하는 ERP와 원자재부터 배송까지 공급망을 다루는 SCM을 구분한다. 고객 접점 관리는 CRM, 조직 지식 공유는 KMS다.</p><p><a href="adsp-theory.html#chapter-1">관련 이론 · 1장</a></p></details>
+<details class="card"><summary>20번 · 분석 준비도</summary><p>데이터를 얼마나 확보했고 쓸 수 있는지가 질문의 초점이면 분석 데이터에 해당한다. 인력의 능력이나 데이터 기반 문화는 별도 항목이다.</p><p><a href="adsp-theory.html#chapter-4">관련 이론 · 4장</a></p></details>
+<details class="card"><summary>21번 · 혼동행렬</summary><p>행과 열에 붙은 이름을 먼저 확인한다. 각 지표를 외우기보다 ‘예측 양성 중’과 ‘실제 양성 중’의 분모부터 표시한다.</p><p><a href="adsp-theory.html#chapter-10">관련 이론 · 10장</a></p></details>
+<details class="card"><summary>40번 · 가지치기</summary><p>불필요한 분기를 제거하면 모형이 단순해진다. 훈련 점수와 새 데이터에서의 성능을 따로 본다. 가장 깊은 가지가 남으면 최대 깊이는 유지될 수 있다.</p><p><a href="adsp-theory.html#chapter-10">관련 이론 · 10장</a></p></details>
+</section>
+<section><h2>SQLD 제63회 복원문제</h2><p><a href="https://www.sqldpass.com/blog/past-exam/sqld-2026-63">문항·정답·해설 보기</a> · <a href="https://www.sqldpass.com/past-exams?cert=SQLD">SQLD 회차별 CBT</a></p>
+<h3>대표 문항을 다시 푸는 법</h3>
+<details class="card"><summary>1번 · 모델링 관점</summary><p>저장 대상, 업무 절차, 업무에 따른 데이터 변경을 각각 구분한다. 고객과 주문의 연결을 표현하는 질문이면 대상과 관계가 중심이다.</p><p><a href="sqld-theory.html#chapter-1">관련 이론 · 1장</a></p></details>
+<details class="card"><summary>2번 · 물리 모델링</summary><p>특정 DBMS의 테이블·열·자료형·저장 구조가 물리 모델의 단서다. 업무 역할별 접근과 내부 저장 구조를 구분한다.</p><p><a href="sqld-theory.html#chapter-1">관련 이론 · 1장</a></p></details>
+<details class="card"><summary>24번 · 집계 뒤 UNION</summary><p>두 집계 쿼리가 반환하는 행을 따로 적고 합친 뒤 일치 행을 하나로 줄인다. 바깥 SUM은 최종 집합에 적용한다. UNION ALL이면 중복된 숫자도 합산된다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details>
+<details class="card"><summary>25번 · 범위로 조인</summary><p>먼저 고객별 합계를 한 행으로 만든다. 그 합계를 범위표의 최소값과 최대값에 비교한다. 범위가 겹치면 한 값과 여러 행이 매칭될 수 있다.</p><p><a href="sqld-theory.html#chapter-5">관련 이론 · 5장</a></p></details>
+<details class="card"><summary>40번 · EXISTS와 행의 단위</summary><p>바깥 FROM이 주문표이면 같은 고객의 여러 주문이 모두 조건을 만족할 수 있다. 고객을 바깥에 두면 기본키 한 행을 기준으로 주문 여부를 검사할 수 있다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details>
+</section>
+</main>
+<footer><div class="wrap reading"><a href="index.html">공부책 홈</a> · <a href="https://www.dataq.or.kr/www/accept/schedule.do">DataQ 시험 일정</a></div></footer>
+</body>
+</html>
