@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141619">
+<meta name="color-scheme" content="dark">
 <title>ADsP 실전문제 해설집 | ADsP · SQLD 공부책</title>
 <link rel="stylesheet" href="study.css">
 <script src="scoring.js" defer></script>
@@ -60,13 +62,13 @@
 <label><input type="radio" name="q4" value="3"><span>3. 데이터 마트 구축</span></label>
 <label><input type="radio" name="q4" value="4"><span>4. 데이터 마이닝</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> OLTP</p><p>개별 거래를 빠르고 일관되게 처리하는 업무다. OLAP은 여러 차원에서 집계값을 탐색한다.</p><p><a href="adsp-theory.html#chapter-1">관련 이론 · 1장</a></p></details></article>
-<article class="question"><fieldset id="q5" data-answer="2">
-<legend>5. DBMS의 대표 역할은?</legend>
-<label><input type="radio" name="q5" value="1"><span>1. 업무의 성공 기준 수립</span></label>
-<label><input type="radio" name="q5" value="2"><span>2. 동시 접근과 무결성 관리</span></label>
-<label><input type="radio" name="q5" value="3"><span>3. 인과관계의 자동 입증</span></label>
-<label><input type="radio" name="q5" value="4"><span>4. 데이터의 수집 편향 자동 제거</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 동시 접근과 무결성 관리</p><p>DBMS는 데이터의 정의·조작과 동시성·무결성 등을 지원한다. 편향과 인과는 분석 설계에서 따로 검토한다.</p><p><a href="adsp-theory.html#chapter-1">관련 이론 · 1장</a></p></details></article>
+<article class="question"><fieldset id="q5" data-answer="3">
+<legend>5. 서로 다른 팀이 만든 작업 지침을 비교해 전사 표준 매뉴얼로 통합했다. 지식 전환 유형은?</legend>
+<label><input type="radio" name="q5" value="1"><span>1. 공통화</span></label>
+<label><input type="radio" name="q5" value="2"><span>2. 표출화</span></label>
+<label><input type="radio" name="q5" value="3"><span>3. 연결화</span></label>
+<label><input type="radio" name="q5" value="4"><span>4. 내면화</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 연결화</p><p>원자료와 결과물은 모두 글로 표현된 형식지다. 형식지를 묶고 재구성하는 전환은 연결화다. 작업자의 요령을 처음 문서화하는 상황은 표출화에 해당한다.</p><p><a href="adsp-theory.html#chapter-1">관련 이론 · 1장</a></p></details></article>
 <article class="question" id="chapter-2"><fieldset id="q6" data-answer="4">
 <legend>6. 표·동영상·기기 로그를 함께 다루어야 한다는 설명과 가장 직접적으로 관련된 것은?</legend>
 <label><input type="radio" name="q6" value="1"><span>1. Volume</span></label>
@@ -140,12 +142,12 @@
 <label><input type="radio" name="q15" value="4"><span>4. 수용</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 완화</p><p>활동을 계속하면서 발생 가능성이나 손실을 줄였다. 회피는 위험을 일으키는 선택 자체를 피하고, 전가는 부담을 옮긴다.</p><p><a href="adsp-theory.html#chapter-3">관련 이론 · 3장</a></p></details></article>
 <article class="question" id="chapter-4"><fieldset id="q16" data-answer="2">
-<legend>16. 법정 제출이 한 달 뒤이며 필요한 데이터와 처리 기능이 이미 있다. 과제의 특성은?</legend>
-<label><input type="radio" name="q16" value="1"><span>1. 높은 시급성·높은 난이도</span></label>
-<label><input type="radio" name="q16" value="2"><span>2. 높은 시급성·낮은 난이도</span></label>
-<label><input type="radio" name="q16" value="3"><span>3. 낮은 시급성·낮은 난이도</span></label>
-<label><input type="radio" name="q16" value="4"><span>4. 낮은 시급성·높은 난이도</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 높은 시급성·낮은 난이도</p><p>가까운 제출일은 시급성, 확보된 데이터·기능은 낮은 구현 난이도의 근거다.</p><p><a href="adsp-theory.html#chapter-4">관련 이론 · 4장</a></p></details></article>
+<legend>16. 두 과제에 같은 기간의 편익을 적용한다. A는 3천만 원을 투자해 4천5백만 원의 편익, B는 1천만 원을 투자해 1천8백만 원의 편익이 예상된다. 단순 ROI로 옳은 판단은?</legend>
+<label><input type="radio" name="q16" value="1"><span>1. A 150%, B 180%로 B가 높다.</span></label>
+<label><input type="radio" name="q16" value="2"><span>2. A 50%, B 80%로 B가 높다.</span></label>
+<label><input type="radio" name="q16" value="3"><span>3. A 50%, B 80%로 A가 높다.</span></label>
+<label><input type="radio" name="q16" value="4"><span>4. A의 순편익이 더 크므로 ROI도 더 높다.</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> A 50%, B 80%로 B가 높다.</p><p>ROI=(편익−투자액)/투자액이다. A는 1,500/3,000=50%, B는 800/1,000=80%다. A가 순편익의 절대액은 크지만 투자 1원당 순편익은 B가 더 크다.</p><p><a href="adsp-theory.html#chapter-4">관련 이론 · 4장</a></p></details></article>
 <article class="question"><fieldset id="q17" data-answer="4">
 <legend>17. 분석 준비도에서 필요한 외부 데이터의 입수 체계와 품질을 점검하는 영역은?</legend>
 <label><input type="radio" name="q17" value="1"><span>1. 분석 기법</span></label>
@@ -183,13 +185,13 @@
 <label><input type="radio" name="q21" value="3"><span>3. 문자 벡터</span></label>
 <label><input type="radio" name="q21" value="4"><span>4. 수치 행렬</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 데이터 프레임</p><p>데이터 프레임은 열마다 자료형이 다를 수 있다. 벡터와 일반 행렬은 같은 기본형으로 저장한다.</p><p><a href="adsp-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
-<article class="question"><fieldset id="q22" data-answer="4">
-<legend>22. <code>x &lt;- c(2, 6, 10, 14)</code>에서 <code>x[c(2,4)]</code>는?</legend>
-<label><input type="radio" name="q22" value="1"><span>1. 2, 14</span></label>
-<label><input type="radio" name="q22" value="2"><span>2. 2, 10</span></label>
-<label><input type="radio" name="q22" value="3"><span>3. 10, NULL</span></label>
-<label><input type="radio" name="q22" value="4"><span>4. 6, 14</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 6, 14</p><p>R은 1부터 센다. 둘째 원소는 6이고 넷째 원소는 14다.</p><p><a href="adsp-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
+<article class="question"><fieldset id="q22" data-answer="3">
+<legend>22. R에서 id는 A, B, A이고 amount는 2, 7, 5다. aggregate(amount ~ id, sales, sum) 결과에서 A와 B의 값은 각각 얼마인가?</legend>
+<label><input type="radio" name="q22" value="1"><span>1. 2와 1</span></label>
+<label><input type="radio" name="q22" value="2"><span>2. 3.5와 7</span></label>
+<label><input type="radio" name="q22" value="3"><span>3. 7과 7</span></label>
+<label><input type="radio" name="q22" value="4"><span>4. 9와 5</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 7과 7</p><p>A의 첫 행과 셋째 행을 더하면 2+5=7이고, B는 둘째 행 하나로 7이다. 2와 1은 빈도, 3.5와 7은 집단별 평균이다.</p><p><a href="adsp-theory.html#chapter-5">관련 이론 · 5장</a></p></details></article>
 <article class="question"><fieldset id="q23" data-answer="1">
 <legend>23. <code>mean(c(4, NA, 8, 12), na.rm=TRUE)</code>의 결과는?</legend>
 <label><input type="radio" name="q23" value="1"><span>1. 8</span></label>
@@ -225,13 +227,13 @@
 <label><input type="radio" name="q27" value="3"><span>3. 3</span></label>
 <label><input type="radio" name="q27" value="4"><span>4. 2.1</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 2.1</p><p>이항분포의 분산은 10×0.3×0.7=2.1이다. 3은 기댓값이다.</p><p><a href="adsp-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
-<article class="question"><fieldset id="q28" data-answer="1">
-<legend>28. 주문 100건 중 모바일 주문 40건, 모바일이면서 취소된 주문은 8건이다. 모바일 주문의 취소 확률은?</legend>
-<label><input type="radio" name="q28" value="1"><span>1. 0.20</span></label>
-<label><input type="radio" name="q28" value="2"><span>2. 0.40</span></label>
-<label><input type="radio" name="q28" value="3"><span>3. 0.08</span></label>
-<label><input type="radio" name="q28" value="4"><span>4. 0.80</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 0.20</p><p>조건을 만족하는 모바일 주문 40건이 분모다. 8/100은 전체에서의 동시 발생 확률이다.</p><p><a href="adsp-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
+<article class="question"><fieldset id="q28" data-answer="3">
+<legend>28. 1,000건 중 실제 사기 거래는 20건이다. 탐지기는 사기 18건과 정상 42건을 경보로 표시했다. 경보가 울린 거래가 실제 사기일 확률은?</legend>
+<label><input type="radio" name="q28" value="1"><span>1. 1.8%</span></label>
+<label><input type="radio" name="q28" value="2"><span>2. 2%</span></label>
+<label><input type="radio" name="q28" value="3"><span>3. 30%</span></label>
+<label><input type="radio" name="q28" value="4"><span>4. 90%</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 30%</p><p>경보가 울린 60건 중 실제 사기가 18건이므로 18/60=30%다. 90%는 실제 사기 20건을 분모로 한 탐지 확률이고, 1.8%는 전체 거래 중 사기이면서 경보가 울린 비율이다.</p><p><a href="adsp-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q29" data-answer="4">
 <legend>29. 전국을 네 권역으로 나누고 네 권역 각각에서 일부 가구를 추출했다. 방법은?</legend>
 <label><input type="radio" name="q29" value="1"><span>1. 군집추출</span></label>
@@ -240,19 +242,19 @@
 <label><input type="radio" name="q29" value="4"><span>4. 층화추출</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 층화추출</p><p>모든 층에서 일부를 뽑았다. 군집추출은 모집단의 군집 중 일부를 먼저 선택한다.</p><p><a href="adsp-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q30" data-answer="2">
-<legend>30. 같은 모집단에서 표본 크기를 36에서 144로 늘린다. 평균의 표준오차는 원래의 몇 배인가?</legend>
+<legend>30. 같은 모집단에서 독립 추출하며 표본 크기를 36에서 144로 늘린다. 평균의 표준오차는 원래의 몇 배인가?</legend>
 <label><input type="radio" name="q30" value="1"><span>1. 4</span></label>
 <label><input type="radio" name="q30" value="2"><span>2. 1/2</span></label>
 <label><input type="radio" name="q30" value="3"><span>3. 2</span></label>
 <label><input type="radio" name="q30" value="4"><span>4. 1/4</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 1/2</p><p>σ/√n의 분모가 6에서 12로 늘어난다. 분산이 아니라 표준오차의 배수를 묻고 있다.</p><p><a href="adsp-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
-<article class="question" id="chapter-7"><fieldset id="q31" data-answer="3">
-<legend>31. 유의수준 0.05에서 p=0.04를 얻었다. 표준 판정은?</legend>
-<label><input type="radio" name="q31" value="1"><span>1. 대립가설의 참일 확률이 96%다.</span></label>
-<label><input type="radio" name="q31" value="2"><span>2. 귀무가설을 기각하지 못한다.</span></label>
-<label><input type="radio" name="q31" value="3"><span>3. 귀무가설을 기각한다.</span></label>
-<label><input type="radio" name="q31" value="4"><span>4. 귀무가설의 참일 확률이 4%다.</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 귀무가설을 기각한다.</p><p>0.04는 0.05 이하이다. p값은 가설에 사후확률을 부여하는 수치가 아니다.</p><p><a href="adsp-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
+<article class="question" id="chapter-7"><fieldset id="q31" data-answer="2">
+<legend>31. 같은 자료로 양측 t검정과 95% 신뢰구간을 계산했다. 두 집단 평균 차이의 구간이 [−1.0, 3.0]일 때 유의수준 5%에서 내릴 결론은?</legend>
+<label><input type="radio" name="q31" value="1"><span>1. 평균 차이가 정확히 0이다.</span></label>
+<label><input type="radio" name="q31" value="2"><span>2. 평균 차이가 0이라는 귀무가설을 기각하지 못한다.</span></label>
+<label><input type="radio" name="q31" value="3"><span>3. 양 끝이 서로 다르므로 귀무가설을 기각한다.</span></label>
+<label><input type="radio" name="q31" value="4"><span>4. 모든 개인의 측정값이 이 구간에 있다.</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 평균 차이가 0이라는 귀무가설을 기각하지 못한다.</p><p>가설이 정한 차이 0이 신뢰구간에 들어간다. 같은 방법의 양측 검정에서는 5% 수준에서 차이를 확인할 증거가 부족하다. 두 평균이 같다는 증명이나 개인값의 범위를 뜻하지 않는다.</p><p><a href="adsp-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question"><fieldset id="q32" data-answer="3">
 <legend>32. 효과가 실제로 있지만 효과가 없다는 귀무가설을 기각할 근거를 얻지 못했다. 어떤 오류인가?</legend>
 <label><input type="radio" name="q32" value="1"><span>1. 표본분산</span></label>
@@ -282,12 +284,12 @@
 <label><input type="radio" name="q35" value="4"><span>4. 대응표본 t검정</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 카이제곱 독립성 검정</p><p>범주형 두 변수의 교차 빈도와 독립일 때의 기대 빈도를 비교한다. 기대 빈도 등 검정 조건을 확인한다.</p><p><a href="adsp-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question" id="chapter-8"><fieldset id="q36" data-answer="2">
-<legend>36. 회귀식 ŷ=12+4x에서 x=5에 대한 실제 관측이 30이다. 잔차는?</legend>
-<label><input type="radio" name="q36" value="1"><span>1. 2</span></label>
-<label><input type="radio" name="q36" value="2"><span>2. -2</span></label>
-<label><input type="radio" name="q36" value="3"><span>3. 18</span></label>
-<label><input type="radio" name="q36" value="4"><span>4. 32</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> -2</p><p>예측은 32이며 잔차는 실제에서 예측을 뺀 30−32=−2다.</p><p><a href="adsp-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
+<legend>36. R 회귀계수 표에서 x의 Estimate가 −1.2, Std. Error가 0.4다. 다른 변수를 고정할 때 x가 2 증가하면 예측값은 어떻게 변하며, 기울기 0을 검정하는 t값은 얼마인가?</legend>
+<label><input type="radio" name="q36" value="1"><span>1. 2.4 증가, −3</span></label>
+<label><input type="radio" name="q36" value="2"><span>2. 2.4 감소, −3</span></label>
+<label><input type="radio" name="q36" value="3"><span>3. 1.2 감소, −0.48</span></label>
+<label><input type="radio" name="q36" value="4"><span>4. 2.4 감소, 3</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 2.4 감소, −3</p><p>예측값 변화는 (−1.2)×2=−2.4다. t=(−1.2−0)/0.4=−3이다. 표준오차는 계수 추정의 불확실성을 나타내며, 예측값 변화에 곱하는 수가 아니다.</p><p><a href="adsp-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
 <article class="question"><fieldset id="q37" data-answer="3">
 <legend>37. 절편 있는 최소제곱 회귀에 같은 학습 자료로 설명변수를 추가한다. 일반 R²는?</legend>
 <label><input type="radio" name="q37" value="1"><span>1. 반드시 1이 된다.</span></label>
@@ -316,20 +318,20 @@
 <label><input type="radio" name="q40" value="3"><span>3. 1</span></label>
 <label><input type="radio" name="q40" value="4"><span>4. 3</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 2</p><p>가운데 값이 d다. p=3은 AR 차수, q=1은 MA 차수다.</p><p><a href="adsp-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
-<article class="question"><fieldset id="q41" data-answer="3">
-<legend>41. 관측값이 시간순으로 11, 17, 15, 20이다. 1차 차분은?</legend>
-<label><input type="radio" name="q41" value="1"><span>1. -6, 2, -5</span></label>
-<label><input type="radio" name="q41" value="2"><span>2. 11, 6, -2, 5</span></label>
-<label><input type="radio" name="q41" value="3"><span>3. 6, -2, 5</span></label>
-<label><input type="radio" name="q41" value="4"><span>4. 6, 2, 5</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 6, -2, 5</p><p>현재 값에서 직전 값을 뺀다. 첫 관측에는 직전 값이 없어 차분 결과가 한 개 줄어든다.</p><p><a href="adsp-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
+<article class="question"><fieldset id="q41" data-answer="2">
+<legend>41. 이번 달 수요 예측은 80, 실제 수요는 100이다. 단순 지수평활에서 α=0.25일 때 다음 달 예측은?</legend>
+<label><input type="radio" name="q41" value="1"><span>1. 80</span></label>
+<label><input type="radio" name="q41" value="2"><span>2. 85</span></label>
+<label><input type="radio" name="q41" value="3"><span>3. 90</span></label>
+<label><input type="radio" name="q41" value="4"><span>4. 95</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 85</p><p>이번 예측 80에서 오차 20의 25%만큼 올려 85로 잡는다. 95는 실제 수요와 이전 예측의 가중치를 서로 뒤집었을 때 나오는 값이다.</p><p><a href="adsp-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
 <article class="question" id="chapter-10"><fieldset id="q42" data-answer="2">
-<legend>42. 두 특성의 척도 차이가 크면 적용 전 표준화를 특히 고려할 분류는?</legend>
-<label><input type="radio" name="q42" value="1"><span>1. 일반적인 랜덤 포레스트</span></label>
-<label><input type="radio" name="q42" value="2"><span>2. k-NN</span></label>
-<label><input type="radio" name="q42" value="3"><span>3. 의사결정나무</span></label>
-<label><input type="radio" name="q42" value="4"><span>4. 분할 기준이 순서인 단일 트리</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> k-NN</p><p>k-NN의 거리는 척도에 민감하다. 순서 기반 나무 분할은 양의 선형 척도 변환에 일반적으로 영향을 덜 받는다.</p><p><a href="adsp-theory.html#chapter-10">관련 이론 · 10장</a></p></details></article>
+<legend>42. 같은 고객의 구매 점수에 대해 분류 임계값을 0.7에서 0.5로 낮췄다. 실제 양성 고객이 있고, 기준 이상을 양성으로 판단할 때 반드시 성립하는 설명은?</legend>
+<label><input type="radio" name="q42" value="1"><span>1. 정밀도는 반드시 증가한다.</span></label>
+<label><input type="radio" name="q42" value="2"><span>2. 재현율은 감소하지 않는다.</span></label>
+<label><input type="radio" name="q42" value="3"><span>3. 거짓 양성 수는 반드시 감소한다.</span></label>
+<label><input type="radio" name="q42" value="4"><span>4. 양성 예측 수는 감소한다.</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 재현율은 감소하지 않는다.</p><p>이전에 양성인 사례는 모두 계속 양성이다. 실제 양성 수가 양수이면 TP가 유지되거나 늘어 재현율도 유지되거나 증가한다. 새로 포함한 거래 중 실제 양성과 음성이 각각 몇 개인지에 따라 정밀도는 달라진다.</p><p><a href="adsp-theory.html#chapter-10">관련 이론 · 10장</a></p></details></article>
 <article class="question"><fieldset id="q43" data-answer="3">
 <legend>43. TP=18, FP=6, FN=12이다. 정밀도와 재현율은?</legend>
 <label><input type="radio" name="q43" value="1"><span>1. 0.60, 0.75</span></label>
@@ -390,5 +392,6 @@
 <section id="grade"><h2>채점</h2><p>문항당 2점입니다. 총점 60점 이상이며 과목마다 40% 이상이면 합격 기준을 충족합니다.</p><div class="actions"><button type="submit">답안 채점</button><a href="#content">문제집 처음으로</a></div><p class="results" id="result" role="status" tabindex="-1"></p></section></form>
 </main>
 <footer><div class="wrap reading"><a href="index.html">공부책 홈</a> · <a href="https://www.dataq.or.kr/www/accept/schedule.do">DataQ 시험 일정</a></div></footer>
+<nav class="reader-tools" aria-label="교재 바로가기"><a href="#content">과목 목록</a><a href="#grade">채점</a></nav>
 </body>
 </html>

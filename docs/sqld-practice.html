@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141619">
+<meta name="color-scheme" content="dark">
 <title>SQLD 실전문제 해설집 | ADsP · SQLD 공부책</title>
 <link rel="stylesheet" href="study.css">
 <script src="scoring.js" defer></script>
@@ -65,7 +67,7 @@
 <label><input type="radio" name="q3" value="4"><span>4. 주문 헤더</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 주문상세</p><p>수량은 주문과 상품 조합마다 달라진다. 두 대상을 연결하는 엔터티에 둔다.</p><p><a href="sqld-theory.html#chapter-1">관련 이론 · 1장</a></p></details></article>
 <article class="question"><fieldset id="q4" data-answer="4">
-<legend>4. 고객은 미주문 상태로 등록할 수 있다. 한 주문의 고객은 정확히 한 명이다. 고객에서 주문으로의 참여 범위는?</legend>
+<legend>4. 고객은 미주문 상태로 등록할 수 있고 여러 번 주문할 수 있다. 한 주문의 고객은 정확히 한 명이다. 고객에서 주문으로의 참여 범위는?</legend>
 <label><input type="radio" name="q4" value="1"><span>1. 1..N</span></label>
 <label><input type="radio" name="q4" value="2"><span>2. 1..1</span></label>
 <label><input type="radio" name="q4" value="3"><span>3. 0..1</span></label>
@@ -93,7 +95,7 @@
 <label><input type="radio" name="q7" value="4"><span>4. 비식별 관계</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 식별 관계</p><p>부모 주문번호가 자식 PK의 일부다. 한 주문에 여러 상세가 존재할 수 있다.</p><p><a href="sqld-theory.html#chapter-2">관련 이론 · 2장</a></p></details></article>
 <article class="question"><fieldset id="q8" data-answer="3">
-<legend>8. 수강표의 키가 (학생번호, 과목번호)이며 학생명이 학생번호만으로 결정된다. 해당 위반은?</legend>
+<legend>8. 1NF를 만족하는 수강표의 유일한 후보키가 (학생번호, 과목번호)이며 학생명이 학생번호만으로 결정된다. 해당 위반은?</legend>
 <label><input type="radio" name="q8" value="1"><span>1. 이행 함수 종속만으로 생긴 3NF 위반</span></label>
 <label><input type="radio" name="q8" value="2"><span>2. 원자성 부족에 따른 1NF 위반</span></label>
 <label><input type="radio" name="q8" value="3"><span>3. 부분 함수 종속에 따른 2NF 위반</span></label>
@@ -249,7 +251,7 @@
 <label><input type="radio" name="q29" value="4"><span>4. 3</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 0</p><p>70은 목록에 일치한다. 다른 값은 NULL 비교 때문에 UNKNOWN이고, 원래 NULL인 행도 UNKNOWN이다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q30" data-answer="3">
-<legend>30. Oracle에서 스칼라 서브쿼리가 한 열에 두 행을 반환하면?</legend>
+<legend>30. Oracle 19c에서 스칼라 서브쿼리가 한 열에 두 행을 반환하면?</legend>
 <label><input type="radio" name="q30" value="1"><span>1. 열에 두 값을 이어 붙인다.</span></label>
 <label><input type="radio" name="q30" value="2"><span>2. 첫 행만 쓴다.</span></label>
 <label><input type="radio" name="q30" value="3"><span>3. 오류가 발생한다.</span></label>
@@ -263,7 +265,7 @@
 <label><input type="radio" name="q31" value="4"><span>4. 6</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>1번</strong> 10</p><p>UNION ALL은 4행과 6행을 그대로 합친다. UNION으로 바꾸면 고유 ID 네 개로 줄어든다.</p><p><a href="sqld-theory.html#chapter-6">관련 이론 · 6장</a></p></details></article>
 <article class="question"><fieldset id="q32" data-answer="2">
-<legend>32. <code>SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders</code>의 결과는?</legend>
+<legend>32. SQL Server에서 <code>SELECT customer_id FROM customers EXCEPT SELECT customer_id FROM orders</code>의 결과는?</legend>
 <label><input type="radio" name="q32" value="1"><span>1. 1, 2, 4</span></label>
 <label><input type="radio" name="q32" value="2"><span>2. 3</span></label>
 <label><input type="radio" name="q32" value="3"><span>3. 4</span></label>
@@ -298,12 +300,22 @@
 <label><input type="radio" name="q36" value="4"><span>4. 고객별 ROW_NUMBER를 계산하고 바깥 WHERE에서 1만 고른다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>4번</strong> 고객별 ROW_NUMBER를 계산하고 바깥 WHERE에서 1만 고른다.</p><p>PARTITION BY customer_id로 순위를 고객별로 다시 매긴다. order_id를 추가해 동점을 결정한다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question"><fieldset id="q37" data-answer="3">
-<legend>37. ORDER BY로 같은 금액 두 건을 비교한다. 기본 누적 RANGE 프레임과 행별 ROWS 프레임의 차이로 적절한 것은?</legend>
-<label><input type="radio" name="q37" value="1"><span>1. ROWS는 동점 행을 항상 모두 포함한다.</span></label>
-<label><input type="radio" name="q37" value="2"><span>2. ROWS는 정렬값의 수치 거리만 사용한다.</span></label>
-<label><input type="radio" name="q37" value="3"><span>3. RANGE는 같은 정렬값의 동점 행을 함께 포함할 수 있다.</span></label>
-<label><input type="radio" name="q37" value="4"><span>4. RANGE와 ROWS는 언제나 결과가 같다.</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> RANGE는 같은 정렬값의 동점 행을 함께 포함할 수 있다.</p><p>RANGE는 정렬키의 값 기준이고 ROWS는 물리적인 행 순서를 기준으로 프레임을 잡는다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
+<legend>37. 공통 예제에서 주문 301의 by_value와 by_row는 각각 얼마인가?</legend>
+<pre><code>SELECT order_id, amount,
+  SUM(amount) OVER (ORDER BY amount
+    RANGE BETWEEN UNBOUNDED PRECEDING
+              AND CURRENT ROW) AS by_value,
+  SUM(amount) OVER (ORDER BY amount, order_id
+    ROWS BETWEEN UNBOUNDED PRECEDING
+             AND CURRENT ROW) AS by_row
+FROM orders
+WHERE amount IS NOT NULL
+ORDER BY amount, order_id;</code></pre>
+<label><input type="radio" name="q37" value="1"><span>1. 100, 170</span></label>
+<label><input type="radio" name="q37" value="2"><span>2. 100, 100</span></label>
+<label><input type="radio" name="q37" value="3"><span>3. 170, 100</span></label>
+<label><input type="radio" name="q37" value="4"><span>4. 170, 170</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 170, 100</p><p>금액 30이 먼저 온다. by_value는 금액 70 두 행을 모두 포함해 30 + 70 + 70이다. by_row는 동점 시 주문번호가 작은 301까지이므로 30 + 70이다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question"><fieldset id="q38" data-answer="2">
 <legend>38. Oracle에서 ROWNUM으로 금액 상위 3건을 안정적으로 구하려면?</legend>
 <label><input type="radio" name="q38" value="1"><span>1. GROUP BY만 적용한다.</span></label>
@@ -312,12 +324,18 @@
 <label><input type="radio" name="q38" value="4"><span>4. 정렬을 생략하고 ROWNUM &gt; 3을 쓴다.</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 금액과 동점 기준을 내부에서 정렬하고 바깥에서 ROWNUM을 제한한다.</p><p>상위 N은 먼저 전체 대상의 순서를 정해야 한다. 같은 단계의 ROWNUM 선필터는 앞서 선택된 행만 정렬할 수 있다.</p><p><a href="sqld-theory.html#chapter-7">관련 이론 · 7장</a></p></details></article>
 <article class="question" id="chapter-8"><fieldset id="q39" data-answer="2">
-<legend>39. <code>ROLLUP(region, product)</code>가 만드는 그룹 조합은?</legend>
-<label><input type="radio" name="q39" value="1"><span>1. (region), (product)만</span></label>
-<label><input type="radio" name="q39" value="2"><span>2. (region,product), (region), ()</span></label>
-<label><input type="radio" name="q39" value="3"><span>3. (region,product)만</span></label>
-<label><input type="radio" name="q39" value="4"><span>4. (region,product), (product), ()</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> (region,product), (region), ()</p><p>ROLLUP은 오른쪽 열부터 제거한다. product 단독 소계를 포함하려면 CUBE나 GROUPING SETS를 사용한다.</p><p><a href="sqld-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
+<legend>39. Oracle에서 다음 쿼리는 상세 그룹, 소계, 총계를 합쳐 몇 행을 반환하는가?</legend>
+<pre><code>SELECT customer_id, status,
+       GROUPING(status) AS g, COUNT(*) AS n
+FROM orders
+GROUP BY ROLLUP(customer_id, status)
+ORDER BY customer_id NULLS LAST,
+         g, status;</code></pre>
+<label><input type="radio" name="q39" value="1"><span>1. 6행</span></label>
+<label><input type="radio" name="q39" value="2"><span>2. 9행</span></label>
+<label><input type="radio" name="q39" value="3"><span>3. 8행</span></label>
+<label><input type="radio" name="q39" value="4"><span>4. 10행</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 9행</p><p>고객 1의 상태는 한 종류, 고객 2와 4는 두 종류씩이므로 상세 그룹은 다섯 개다. 여기에 고객 소계 세 개와 총계 하나를 더한다. 주문 원본 6행을 곧바로 상세 그룹 수로 쓰면 10행으로 오산한다.</p><p><a href="sqld-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
 <article class="question"><fieldset id="q40" data-answer="2">
 <legend>40. <code>GROUPING(region)=1</code>은 무엇을 뜻하는가?</legend>
 <label><input type="radio" name="q40" value="1"><span>1. region이 그룹화에 그대로 포함된 상태다.</span></label>
@@ -333,12 +351,21 @@
 <label><input type="radio" name="q41" value="4"><span>4. 자식 행의 id</span></label>
 </fieldset><details><summary>정답과 해설</summary><p><strong>2번</strong> 부모 행의 id</p><p>PRIOR가 적용된 표현식은 부모 행에서 평가된다. 부모 id를 현재 자식 행의 parent_id와 비교한다.</p><p><a href="sqld-theory.html#chapter-8">관련 이론 · 8장</a></p></details></article>
 <article class="question" id="chapter-9"><fieldset id="q42" data-answer="3">
-<legend>42. 여러 상품 상태를 결과의 각 열로 펼치고 거래 수를 계산한다. 관련 연산은?</legend>
-<label><input type="radio" name="q42" value="1"><span>1. UNPIVOT</span></label>
-<label><input type="radio" name="q42" value="2"><span>2. ROLLBACK</span></label>
-<label><input type="radio" name="q42" value="3"><span>3. PIVOT</span></label>
-<label><input type="radio" name="q42" value="4"><span>4. TRUNCATE</span></label>
-</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> PIVOT</p><p>PIVOT은 범주를 열로 만들고 집계한다. UNPIVOT은 여러 열을 구분값과 값의 행으로 바꾼다.</p><p><a href="sqld-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
+<legend>42. Oracle에서 다음 결과의 (고객 2의 paid, 고객 2의 waiting, 전체 결과 행 수)는?</legend>
+<pre><code>SELECT customer_id, paid, waiting
+FROM (
+  SELECT customer_id, status FROM orders
+)
+PIVOT (
+  COUNT(*) FOR status IN
+    (&#x27;PAID&#x27; AS paid, &#x27;WAIT&#x27; AS waiting)
+)
+ORDER BY customer_id;</code></pre>
+<label><input type="radio" name="q42" value="1"><span>1. 2, 1, 4</span></label>
+<label><input type="radio" name="q42" value="2"><span>2. 1, 1, 6</span></label>
+<label><input type="radio" name="q42" value="3"><span>3. 1, 1, 3</span></label>
+<label><input type="radio" name="q42" value="4"><span>4. 1, 0, 3</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번</strong> 1, 1, 3</p><p>고객 2의 주문 303은 WAIT, 304는 PAID이므로 두 값 모두 1이다. 입력에는 고객 1, 2, 4만 존재한다. order_id를 안쪽 SELECT에 포함했다면 주문번호까지 그룹화되어 여섯 행이 된다.</p><p><a href="sqld-theory.html#chapter-9">관련 이론 · 9장</a></p></details></article>
 <article class="question"><fieldset id="q43" data-answer="4">
 <legend>43. 정규식 <code>^[A-Z]{2}[0-9]{3}$</code>에 맞는 문자열은?</legend>
 <label><input type="radio" name="q43" value="1"><span>1. XY10</span></label>
@@ -399,5 +426,6 @@
 <section id="grade"><h2>채점</h2><p>문항당 2점입니다. 총점 60점 이상이며 과목마다 40% 이상이면 합격 기준을 충족합니다.</p><div class="actions"><button type="submit">답안 채점</button><a href="#content">문제집 처음으로</a></div><p class="results" id="result" role="status" tabindex="-1"></p></section></form>
 </main>
 <footer><div class="wrap reading"><a href="index.html">공부책 홈</a> · <a href="https://www.dataq.or.kr/www/accept/schedule.do">DataQ 시험 일정</a></div></footer>
+<nav class="reader-tools" aria-label="교재 바로가기"><a href="#content">과목 목록</a><a href="#sample">예제 표</a><a href="#grade">채점</a></nav>
 </body>
 </html>
