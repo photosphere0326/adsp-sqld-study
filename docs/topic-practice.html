@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141619">
+<meta name="color-scheme" content="dark">
+<title>주제별 문제집 | ADsP · SQLD 공부책</title>
+<link rel="stylesheet" href="study.css">
+<script src="scoring.js" defer></script>
+
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html">ADsP · SQLD 공부책</a>
+<nav aria-label="시험별 자료">
+<a href="adsp-theory.html">ADsP 이론</a>
+<a href="sqld-theory.html">SQLD 이론</a>
+<a href="past-exams.html">기출 유형 연습</a>
+</nav>
+</div>
+</header>
+<div class="hero">
+<div class="wrap reading">
+<h1>주제별 문제집</h1>
+<p>공개 복원 자료에서 반복된 개념으로 만든 32문항입니다. 시험별로 기본 8문항을 풀고, 같은 주제의 응용 문제에서 판단 근거를 확인하세요.</p>
+</div>
+</div>
+<main class="wrap reading" id="content">
+<nav class="round-links" aria-label="시험과 난이도 선택"><a class="button secondary" href="#adsp-basic">ADsP 기본</a><a class="button secondary" href="#adsp-applied">ADsP 응용</a><a class="button secondary" href="#sqld-basic">SQLD 기본</a><a class="button secondary" href="#sqld-applied">SQLD 응용</a></nav>
+<section id="adsp-basic"><h2>ADsP 기본 8문항</h2>
+<article class="question" id="adsp-basic-1"><fieldset><legend>1. 항만에서 컨테이너 번호와 입항 시각을 정해진 두 열에 저장한다. 이 자료의 형태는?</legend>
+
+<label><input type="radio" name="adsp-basic-1" value="1"><span>1. 정형 데이터</span></label>
+<label><input type="radio" name="adsp-basic-1" value="2"><span>2. 반정형 데이터</span></label>
+<label><input type="radio" name="adsp-basic-1" value="3"><span>3. 비정형 데이터</span></label>
+<label><input type="radio" name="adsp-basic-1" value="4"><span>4. 메타데이터만 있는 자료</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 정형 데이터</strong></p><p>행마다 같은 열과 자료형이 적용되는 기록은 정형 데이터다. 숫자인지 문자인지보다 저장 구조가 미리 정해졌는지를 본다.</p><p>같은 번호·시각 두 열을 가진 빈 행 틀을 미리 그릴 수 있다. 나중에 붙이는 파일 확장자보다 기록이 어떤 규칙으로 쌓이는지가 분류 기준이다.</p><p><a href="adsp-theory.html#chapter-1">데이터 구조 이론 복습</a> · <a href="#adsp-applied-1">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-2"><fieldset><legend>2. 수리센터가 재방문을 줄이고 싶어 한다. 분석을 시작할 때 가장 먼저 합의할 항목은?</legend>
+
+<label><input type="radio" name="adsp-basic-2" value="1"><span>1. 군집 개수</span></label>
+<label><input type="radio" name="adsp-basic-2" value="2"><span>2. 서버 종류</span></label>
+<label><input type="radio" name="adsp-basic-2" value="3"><span>3. 재방문의 정의와 성과 측정 기간</span></label>
+<label><input type="radio" name="adsp-basic-2" value="4"><span>4. 그래프 색상</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 재방문의 정의와 성과 측정 기간</strong></p><p>같은 고장의 30일 내 재접수와 단순 방문은 다른 결과다. 업무 목표를 측정 가능한 기준으로 바꿔야 수집 대상과 분석 방법을 정할 수 있다.</p><p>‘같은 증상으로 수리 후 30일 이내 다시 접수한 비율’로 정의하면 분모와 관찰 기간이 생긴다. 이를 정해야 필요한 재접수 기록이나 성능 기준도 고를 수 있다.</p><p><a href="adsp-theory.html#chapter-3">분석 과제 기획 이론 복습</a> · <a href="#adsp-applied-2">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-3"><fieldset><legend>3. 어느 부서는 환불 주문을 매출에 포함하고 다른 부서는 제외한다. 같은 이름의 지표를 일치시키는 조치는?</legend>
+
+<label><input type="radio" name="adsp-basic-3" value="1"><span>1. 저장 공간 확장</span></label>
+<label><input type="radio" name="adsp-basic-3" value="2"><span>2. 산식·책임자·변경 절차를 표준으로 등록</span></label>
+<label><input type="radio" name="adsp-basic-3" value="3"><span>3. 행 순서 정렬</span></label>
+<label><input type="radio" name="adsp-basic-3" value="4"><span>4. 결측값을 0으로 대체</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 산식·책임자·변경 절차를 표준으로 등록</strong></p><p>문제의 원인은 계산 기준의 충돌이다. 지표 정의와 담당자를 합의하고 변경 이력을 남겨야 다음 분기에도 같은 기준을 쓸 수 있다.</p><p>같은 원천에서 승인 주문 10건 중 환불 2건이 나오면 정의에 따라 10건과 8건이 모두 가능하다. 누가 어느 산식을 적용할지 합의해야 숫자를 비교할 수 있다.</p><p><a href="adsp-theory.html#chapter-4">데이터 거버넌스 이론 복습</a> · <a href="#adsp-applied-3">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-4"><fieldset><legend>4. 충전 시간에 변화가 없다는 귀무가설을 검정해 p값 0.032를 얻었다. 사전에 정한 유의수준은 0.05다. 결론은?</legend>
+
+<label><input type="radio" name="adsp-basic-4" value="1"><span>1. 귀무가설이 참일 확률은 3.2%다</span></label>
+<label><input type="radio" name="adsp-basic-4" value="2"><span>2. 충전 시간이 정확히 3.2% 줄었다</span></label>
+<label><input type="radio" name="adsp-basic-4" value="3"><span>3. 표본의 5%를 버린다</span></label>
+<label><input type="radio" name="adsp-basic-4" value="4"><span>4. 귀무가설을 기각한다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 귀무가설을 기각한다</strong></p><p>0.032는 기각 기준 0.05보다 작다. p값은 귀무가설과 검정의 가정 아래 관측치만큼 또는 더 극단적인 결과를 얻을 확률이므로 개선 폭을 알려주지 않는다.</p><p>유의수준을 사전에 0.01로 정했다면 같은 p값이어도 결론이 달라진다. 검정 결과를 본 뒤 유의수준을 바꾸면 처음 정한 제1종 오류 기준을 지키지 못한다.</p><p><a href="adsp-theory.html#chapter-7">가설검정 이론 복습</a> · <a href="#adsp-applied-4">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-5"><fieldset><legend>5. 예측식이 ‘<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>배송 시간(분)</mtext><mo>=</mo><mn>12</mn><mo>+</mo><mn>3</mn><mo>×</mo><mtext>거리(km)</mtext></mrow><annotation encoding="application/x-tex">\text{배송 시간(분)}=12+3\times\text{거리(km)}</annotation></semantics></math></span>’다. 거리 2km 증가에 대응하는 예측 시간 변화는?</legend>
+
+<label><input type="radio" name="adsp-basic-5" value="1"><span>1. 3분 증가</span></label>
+<label><input type="radio" name="adsp-basic-5" value="2"><span>2. 6분 증가</span></label>
+<label><input type="radio" name="adsp-basic-5" value="3"><span>3. 12분 증가</span></label>
+<label><input type="radio" name="adsp-basic-5" value="4"><span>4. 18분 증가</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 6분 증가</strong></p><p>두 거리에서 예측값을 빼면 절편 12는 사라진다. 기울기 3분/km에 거리 차 2km를 곱한다.</p><p>거리가 2km일 때 예측은 18분, 4km일 때는 24분이다. 두 값을 직접 빼면 절편 12분이 취소되고 6분만 남는다.</p><p><a href="adsp-theory.html#chapter-8">회귀계수 해석 이론 복습</a> · <a href="#adsp-applied-5">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-6"><fieldset><legend>6. 회원의 한 달 이용 횟수와 누적 결제액(원)으로 유클리드 거리 기반 군집을 만든다. 두 변수의 영향력을 비슷한 규모로 맞출 방법은?</legend>
+
+<label><input type="radio" name="adsp-basic-6" value="1"><span>1. 회원 ID를 거리 계산에 추가</span></label>
+<label><input type="radio" name="adsp-basic-6" value="2"><span>2. 누적 결제액 열을 복제</span></label>
+<label><input type="radio" name="adsp-basic-6" value="3"><span>3. 표본을 이름순으로 정렬</span></label>
+<label><input type="radio" name="adsp-basic-6" value="4"><span>4. 각 변수를 평균과 표준편차로 표준화</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 각 변수를 평균과 표준편차로 표준화</strong></p><p>변동 폭이 큰 원 단위 금액이 거리 제곱합을 지배할 수 있다. 각 변수에서 평균을 빼고 표준편차로 나누면 척도 차이의 영향을 줄인다.</p><p>횟수 차이가 2회이고 금액 차이가 2만 원이면 원자료 거리의 제곱에는 4와 4억이 각각 더해진다. 표준화는 각 차이를 그 변수의 표준편차 단위로 읽게 한다.</p><p><a href="adsp-theory.html#chapter-11">거리 기반 군집 이론 복습</a> · <a href="#adsp-applied-6">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-7"><fieldset><legend>7. 도시락 200건 중 국을 포함한 주문은 80건, 국과 김치를 모두 포함한 주문은 48건이다. ‘국 → 김치’의 신뢰도는?</legend>
+
+<label><input type="radio" name="adsp-basic-7" value="1"><span>1. 24%</span></label>
+<label><input type="radio" name="adsp-basic-7" value="2"><span>2. 40%</span></label>
+<label><input type="radio" name="adsp-basic-7" value="3"><span>3. 60%</span></label>
+<label><input type="radio" name="adsp-basic-7" value="4"><span>4. 80%</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 60%</strong></p><p>출발 조건인 국 주문 80건으로 두 품목이 함께 나온 48건을 나눈다. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>48</mn><mn>200</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{48}{200}</annotation></semantics></math></span>은 조합의 지지도다.</p><p>동일한 48건을 분자로 써도 전체 주문 200건을 분모로 삼으면 24%다. 문제가 ‘국 주문이 주어졌을 때’를 묻는다는 점을 먼저 표시한다.</p><p><a href="adsp-theory.html#chapter-11">연관규칙 이론 복습</a> · <a href="#adsp-applied-7">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="adsp-basic-8"><fieldset><legend>8. 하루 1,000건 중 장애가 10건이다. 항상 ‘정상’이라고 답하는 모형의 정확도와 장애 재현율은?</legend>
+
+<label><input type="radio" name="adsp-basic-8" value="1"><span>1. 99%, 0%</span></label>
+<label><input type="radio" name="adsp-basic-8" value="2"><span>2. 99%, 99%</span></label>
+<label><input type="radio" name="adsp-basic-8" value="3"><span>3. 1%, 100%</span></label>
+<label><input type="radio" name="adsp-basic-8" value="4"><span>4. 0%, 99%</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 99%, 0%</strong></p><p>정상 990건은 모두 맞혀 정확도는 99%다. 장애 10건 중 감지한 건이 없어 장애 재현율은 0이다. 드문 사건을 찾을 때 정확도만 보면 놓치는 부분이다.</p><p>장애 10건은 모두 미감지(FN), 정상 990건은 모두 올바른 음성(TN)이다. 경보 자체가 0건이어서 정밀도는 분모가 0이지만, 실제 장애가 존재하므로 재현율은 명확히 0이다.</p><p><a href="adsp-theory.html#chapter-10">분류 성능 평가 이론 복습</a> · <a href="#adsp-applied-8">같은 주제의 응용 문제</a></p></details></article>
+<a href="#content">시험·난이도 다시 선택</a></section>
+<section id="adsp-applied"><h2>ADsP 응용 8문항</h2>
+<article class="question" id="adsp-applied-1"><fieldset><legend>1. 박물관이 작품별 JSON을 받는다. 작품 번호는 항상 있고, 일부 작품에만 복원 이력 배열이 있다. 값의 구조를 읽는 첫 단계로 적절한 것은?</legend>
+
+<label><input type="radio" name="adsp-applied-1" value="1"><span>1. 파일명을 기준으로 모든 값을 숫자로 변환한다</span></label>
+<label><input type="radio" name="adsp-applied-1" value="2"><span>2. 키와 배열의 중첩을 확인하고 선택 항목을 구분한다</span></label>
+<label><input type="radio" name="adsp-applied-1" value="3"><span>3. 모든 줄에 같은 위치의 쉼표가 있다고 가정한다</span></label>
+<label><input type="radio" name="adsp-applied-1" value="4"><span>4. 이미지 분류기로 키 이름을 추정한다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 키와 배열의 중첩을 확인하고 선택 항목을 구분한다</strong></p><p>JSON은 키와 중첩 구조가 있는 반정형 데이터다. 선택 항목이 없는 경우와 빈 배열인 경우를 구분해야 복원 횟수 집계가 왜곡되지 않는다.</p><p>복원 이력 키가 빠졌다면 ‘미수집’일 수도 있고, 빈 배열은 ‘기록된 이력이 0개’일 수 있다. 데이터 정의를 확인한 뒤에만 두 경우를 같은 0으로 합친다.</p><p><a href="adsp-theory.html#chapter-1">데이터 구조 이론 복습</a> · <a href="#adsp-basic-1">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-2"><fieldset><legend>2. 도시 공원이 쓰레기통 비움 시각을 예측했다. 예측 오차는 작지만 수거 차량은 고정된 두 시간대에만 움직인다. 현장 적용 전에 무엇을 평가해야 하는가?</legend>
+
+<label><input type="radio" name="adsp-applied-2" value="1"><span>1. 훈련 행 수를 두 배로 복제했을 때의 오차</span></label>
+<label><input type="radio" name="adsp-applied-2" value="2"><span>2. 가장 복잡한 모형의 변수 수</span></label>
+<label><input type="radio" name="adsp-applied-2" value="3"><span>3. 센서 번호별 예측의 소수점 자릿수</span></label>
+<label><input type="radio" name="adsp-applied-2" value="4"><span>4. 가능한 두 노선표로 운영했을 때의 넘침 건수와 운행비</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 가능한 두 노선표로 운영했을 때의 넘침 건수와 운행비</strong></p><p>예측값을 실제 결정에 적용한 뒤 업무 성과를 비교해야 한다. 정확한 예측도 운행 제약 속에서 넘침이나 비용을 줄이지 못하면 도입 효과가 작다.</p><p>서로 다른 두 노선표를 같은 기간의 수요와 비용 조건에서 비교해 넘친 쓰레기통 수와 운행비를 계산한다. 예측 오차가 낮아도 두 노선표가 같은 결정을 내리면 현장 개선은 작다.</p><p><a href="adsp-theory.html#chapter-3">분석 과제 기획 이론 복습</a> · <a href="#adsp-basic-2">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-3"><fieldset><legend>3. 감사 담당자가 작년 보고서의 ‘활성 회원’ 수를 다시 계산하려 한다. 올해 지표 정의가 바뀌었다. 무엇을 함께 보관해야 당시 값의 재현이 가능한가?</legend>
+
+<label><input type="radio" name="adsp-applied-3" value="1"><span>1. 현재 산식과 최신 데이터만</span></label>
+<label><input type="radio" name="adsp-applied-3" value="2"><span>2. 보고서 작성자의 부서명만</span></label>
+<label><input type="radio" name="adsp-applied-3" value="3"><span>3. 당시 원천 데이터 버전과 산식·적용 기간</span></label>
+<label><input type="radio" name="adsp-applied-3" value="4"><span>4. 올해 전체 회원 수만</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 당시 원천 데이터 버전과 산식·적용 기간</strong></p><p>원천 데이터가 수정되거나 정의가 바뀌면 같은 쿼리 이름으로도 결과가 달라진다. 어느 시점의 데이터에 어느 버전의 규칙이 적용됐는지 추적해야 한다.</p><p>기간 말의 회원 수가 바뀌었다면 작년 산식만 보관해도 옛 결과가 재현되지 않는다. 당시 스냅샷, 산식 버전, 적용일을 함께 알아야 어느 입력에 어떤 계산을 했는지 복원할 수 있다.</p><p><a href="adsp-theory.html#chapter-4">데이터 거버넌스 이론 복습</a> · <a href="#adsp-basic-3">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-4"><fieldset><legend>4. 검사 장비는 ‘규격에 맞음’을 귀무가설로 삼는다. 규격에 맞는 부품을 불량 판정해 폐기하는 비용을 낮추려 한다. 같은 표본 수와 검정 방법에서 가장 직접적인 조치는?</legend>
+
+<label><input type="radio" name="adsp-applied-4" value="1"><span>1. 유의수준을 0.05에서 0.01로 낮춘다</span></label>
+<label><input type="radio" name="adsp-applied-4" value="2"><span>2. 유의수준을 0.05에서 0.10으로 높인다</span></label>
+<label><input type="radio" name="adsp-applied-4" value="3"><span>3. 검정 후에만 귀무가설을 정한다</span></label>
+<label><input type="radio" name="adsp-applied-4" value="4"><span>4. p값을 불량률로 기록한다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 유의수준을 0.05에서 0.01로 낮춘다</strong></p><p>정상 부품 폐기는 참인 귀무가설을 기각한 제1종 오류다. 유의수준을 낮추면 기각이 더 어려워진다. 같은 효과와 표본 수라면 실제 불량을 놓칠 가능성은 커질 수 있다.</p><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\alpha=0.01</annotation></semantics></math></span>이면 정상 부품을 버리는 장기 확률의 허용 수준이 더 낮다. 반면 같은 표본 크기로 작은 규격 이탈을 찾아내는 검정력은 떨어질 수 있다.</p><p><a href="adsp-theory.html#chapter-7">가설검정 이론 복습</a> · <a href="#adsp-basic-4">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-5"><fieldset><legend>5. 야간 근무 여부를 0과 1로 넣은 로지스틱 회귀에서 야간 계수는 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(2)</annotation></semantics></math></span>다. 다른 조건이 같고 주간의 사고 확률이 0.2라면 야간의 예측 확률은?</legend>
+
+<label><input type="radio" name="adsp-applied-5" value="1"><span>1. 0.4</span></label>
+<label><input type="radio" name="adsp-applied-5" value="2"><span>2. 0.5</span></label>
+<label><input type="radio" name="adsp-applied-5" value="3"><span>3. 약 0.333</span></label>
+<label><input type="radio" name="adsp-applied-5" value="4"><span>4. 약 0.222</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 약 0.333</strong></p><p>주간 오즈는 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.2</mn><mn>0.8</mn></mfrac><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\frac{0.2}{0.8}=0.25</annotation></semantics></math></span>다. 야간의 오즈는 계수를 지수화한 2배인 0.5다. 확률로 되돌리면 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.5</mn><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mn>0.5</mn><mo fence="true">)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0.5}{\left(1+0.5\right)}=\frac{1}{3}</annotation></semantics></math></span>이다. 두 배가 되는 것은 오즈다.</p><p>주간의 성공 대 실패가 1:4라면 야간 오즈는 2:4다. 확률의 분모는 실패 수가 아니라 전체여서 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mrow><mo fence="true">(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo fence="true">)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{\left(2+4\right)}=\frac{1}{3}</annotation></semantics></math></span>이다.</p><p><a href="adsp-theory.html#chapter-8">회귀계수 해석 이론 복습</a> · <a href="#adsp-basic-5">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-6"><fieldset><legend>6. 1차원 K-평균의 현재 중심은 0과 10, 관측값은 1, 2, 4, 9다. 가까운 중심에 배정한 뒤 한 번 갱신한 중심은?</legend>
+
+<label><input type="radio" name="adsp-applied-6" value="1"><span>1. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>7</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{7}{3}</annotation></semantics></math></span>과 9</span></label>
+<label><input type="radio" name="adsp-applied-6" value="2"><span>2. 2와 9</span></label>
+<label><input type="radio" name="adsp-applied-6" value="3"><span>3. 3과 8</span></label>
+<label><input type="radio" name="adsp-applied-6" value="4"><span>4. 0과 10</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>7</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{7}{3}</annotation></semantics></math></span>과 9</strong></p><p>1, 2, 4는 모두 0에 가깝고 9는 10에 가깝다. 첫 군집의 산술평균은 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>7</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{7}{3}</annotation></semantics></math></span>, 두 번째는 9다. 2는 첫 군집의 중앙값이다.</p><p>두 중심에서 같은 거리가 되는 경계는 5다. 4까지는 첫 군집, 9는 둘째 군집이다. 4를 둘째에 넣고 평균을 내면 배정 단계에서 이미 틀린 셈이다.</p><p><a href="adsp-theory.html#chapter-11">거리 기반 군집 이론 복습</a> · <a href="#adsp-basic-6">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-7"><fieldset><legend>7. 전체 고객의 75%가 적립 앱을 사용한다. 쿠폰 사용 고객 중에는 60%가 앱을 사용한다. ‘쿠폰 → 앱’의 향상도와 해석은?</legend>
+
+<label><input type="radio" name="adsp-applied-7" value="1"><span>1. 1.25, 양의 연관</span></label>
+<label><input type="radio" name="adsp-applied-7" value="2"><span>2. 0.8, 쿠폰 고객의 앱 사용 비율이 전체보다 낮다</span></label>
+<label><input type="radio" name="adsp-applied-7" value="3"><span>3. 0.45, 두 행동이 독립이다</span></label>
+<label><input type="radio" name="adsp-applied-7" value="4"><span>4. 0.15, 앱 사용이 쿠폰의 원인이다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 0.8, 쿠폰 고객의 앱 사용 비율이 전체보다 낮다</strong></p><p>향상도는 조건부 비율 0.60을 전체 앱 비율 0.75로 나눈 0.8이다. 신뢰도만 보면 60%가 높아 보일 수 있지만 기준 비율보다 낮다. 인과관계는 판단할 수 없다.</p><p>향상도 1은 쿠폰 고객의 앱 사용률이 전체와 같을 때다. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.60</mn><mo>−</mo><mn>0.75</mn><mo>=</mo><mo>−</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">0.60-0.75=-0.15</annotation></semantics></math></span>는 비율의 차이이고, 향상도를 묻는 경우에는 나눗셈을 한다.</p><p><a href="adsp-theory.html#chapter-11">연관규칙 이론 복습</a> · <a href="#adsp-basic-7">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="adsp-applied-8"><fieldset><legend>8. 아래 표에서 미감지 장애 1건의 비용은 8, 잘못 울린 경보 1건의 비용은 1이다. 이 검증 표본에서 비용이 더 낮은 기준과 절감액은?</legend>
+<div class="data-sheet"><table><caption>경보 기준별 오류 건수</caption><thead><tr><th scope="col">기준</th><th scope="col">미감지 장애</th><th scope="col">오경보</th></tr></thead><tbody><tr><td>갑</td><td>4</td><td>3</td></tr><tr><td>을</td><td>2</td><td>16</td></tr></tbody></table></div>
+<label><input type="radio" name="adsp-applied-8" value="1"><span>1. 갑, 13</span></label>
+<label><input type="radio" name="adsp-applied-8" value="2"><span>2. 갑, 3</span></label>
+<label><input type="radio" name="adsp-applied-8" value="3"><span>3. 을, 13</span></label>
+<label><input type="radio" name="adsp-applied-8" value="4"><span>4. 을, 3</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 을, 3</strong></p><p>갑은 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">4\times 8+3=35</annotation></semantics></math></span>, 을은 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>8</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">2\times 8+16=32</annotation></semantics></math></span>다. 을은 오경보가 13건 늘지만 장애 2건을 더 잡아 16을 아끼므로 총비용이 3 낮다.</p><p>을로 바꾸면 오경보 13건의 비용이 늘고 미감지 2건의 비용이 줄어든다. 을이 유리한 경계는 미감지 비용이 오경보 비용의 6.5배를 넘을 때다. 주어진 배수 8은 이 경계보다 크다.</p><p><a href="adsp-theory.html#chapter-10">분류 성능 평가 이론 복습</a> · <a href="#adsp-basic-8">같은 주제의 기본 문제</a></p></details></article>
+<a href="#content">시험·난이도 다시 선택</a></section>
+<section id="sqld-basic"><h2>SQLD 기본 8문항</h2>
+<article class="question" id="sqld-basic-1"><fieldset><legend>1. 상영관 안에서만 좌석 번호가 유일하다. 건물 전체에서 상영관 번호는 유일하다. 좌석을 식별하는 최소 키는?</legend>
+
+<label><input type="radio" name="sqld-basic-1" value="1"><span>1. 좌석 번호</span></label>
+<label><input type="radio" name="sqld-basic-1" value="2"><span>2. 상영관 번호</span></label>
+<label><input type="radio" name="sqld-basic-1" value="3"><span>3. 상영관 번호와 좌석 번호</span></label>
+<label><input type="radio" name="sqld-basic-1" value="4"><span>4. 상영관 번호와 좌석 색</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 상영관 번호와 좌석 번호</strong></p><p>좌석 1번은 여러 관에 있고 한 관 안에는 여러 좌석이 있다. 두 번호를 함께 쓰면 한 좌석을 지정하고, 어느 하나를 빼면 유일성이 깨진다.</p><p>1관 3번과 2관 3번은 좌석번호만 보면 같다. 1관 3번과 1관 4번은 상영관 번호만 보면 같다. 각각 한 열씩 빼 보는 검사가 최소성 확인이다.</p><p><a href="sqld-theory.html#chapter-2">식별자 이론 복습</a> · <a href="#sqld-applied-1">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-2"><fieldset><legend>2. 정비 작업표의 유일한 후보키는 (차고번호, 작업번호)이고 차고주소는 차고번호만으로 결정된다. 이 종속 때문에 먼저 위반하는 정규형은? 모든 값은 원자값이다.</legend>
+
+<label><input type="radio" name="sqld-basic-2" value="1"><span>1. 제1정규형</span></label>
+<label><input type="radio" name="sqld-basic-2" value="2"><span>2. 제2정규형</span></label>
+<label><input type="radio" name="sqld-basic-2" value="3"><span>3. 주소를 저장하면 항상 제3정규형만 위반</span></label>
+<label><input type="radio" name="sqld-basic-2" value="4"><span>4. 정규형 위반이 없다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 제2정규형</strong></p><p>비주요 속성인 주소가 복합키 전체가 아닌 일부에 종속된다. 차고번호와 주소를 차고 표로 분리하면 같은 주소를 작업마다 수정하는 문제를 줄인다. 다른 후보키는 없다고 본다.</p><p>같은 차고의 작업 두 건에 주소를 중복 저장했다면 이사 후 한 건만 고쳐 불일치가 생길 수 있다. 주소를 차고 표로 옮기면 이 부분 종속을 제거한다.</p><p><a href="sqld-theory.html#chapter-2">함수 종속과 정규화 이론 복습</a> · <a href="#sqld-applied-2">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-3"><fieldset><legend>3. 시료 세 개의 측정값이 0, NULL, 12다. 다음 SQL의 두 결과는 순서대로 얼마인가?</legend>
+<div class="data-sheet"><table><caption>sample · 측정값</caption><thead><tr><th scope="col">v</th></tr></thead><tbody><tr><td>0</td></tr><tr><td>NULL</td></tr><tr><td>12</td></tr></tbody></table></div><pre><code>SELECT COUNT(v), AVG(v)
+FROM sample;</code></pre>
+<label><input type="radio" name="sqld-basic-3" value="1"><span>1. 3과 4</span></label>
+<label><input type="radio" name="sqld-basic-3" value="2"><span>2. 2와 4</span></label>
+<label><input type="radio" name="sqld-basic-3" value="3"><span>3. 3과 6</span></label>
+<label><input type="radio" name="sqld-basic-3" value="4"><span>4. 2와 6</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 2와 6</strong></p><p>COUNT(값)과 AVG(값)은 NULL을 제외한다. 0은 실제 측정값이어서 두 집계에 포함된다. 평균은 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo fence="true">(</mo><mn>0</mn><mo>+</mo><mn>12</mn><mo fence="true">)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\frac{\left(0+12\right)}{2}=6</annotation></semantics></math></span>이다.</p><p>세 행 모두를 세는 COUNT(*)라면 3이다. AVG가 제외하는 것은 NULL뿐이어서 0까지 빼고 12라고 계산하면 실제로 측정한 행 하나를 잃는다.</p><p><a href="sqld-theory.html#chapter-4">NULL과 집계 이론 복습</a> · <a href="#sqld-applied-3">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-4"><fieldset><legend>4. 아래 회원·대출 표에 LEFT JOIN을 적용했다. 민서 행의 전체행수와 대출건수는?</legend>
+<div class="data-sheet"><table><caption>members · 회원</caption><thead><tr><th scope="col">id</th><th scope="col">이름</th></tr></thead><tbody><tr><td>1</td><td>지우</td></tr><tr><td>2</td><td>민서</td></tr></tbody></table></div><div class="data-sheet"><table><caption>rentals · 대출</caption><thead><tr><th scope="col">rid</th><th scope="col">member_id</th><th scope="col">done</th></tr></thead><tbody><tr><td>81</td><td>1</td><td>Y</td></tr><tr><td>82</td><td>1</td><td>N</td></tr></tbody></table></div><pre><code>SELECT m.id, COUNT(*), COUNT(r.rid)
+FROM members m
+LEFT JOIN rentals r ON r.member_id = m.id
+GROUP BY m.id;</code></pre>
+<label><input type="radio" name="sqld-basic-4" value="1"><span>1. 0과 0</span></label>
+<label><input type="radio" name="sqld-basic-4" value="2"><span>2. 1과 0</span></label>
+<label><input type="radio" name="sqld-basic-4" value="3"><span>3. 1과 1</span></label>
+<label><input type="radio" name="sqld-basic-4" value="4"><span>4. 2와 0</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 1과 0</strong></p><p>민서는 대출이 없어도 왼쪽 표에서 한 행 남는다. 대출번호는 NULL이므로 COUNT(대출번호)는 0, COUNT(*)는 보존된 행을 세어 1이다.</p><p>지우는 대출 두 건과 연결되고 민서는 한 번도 연결되지 않는다. 민서 쪽에서는 왼쪽 id가 있고 오른쪽 rid만 NULL이므로 무엇을 세는지에 따라 1과 0이 갈린다.</p><p><a href="sqld-theory.html#chapter-5">외부 조인 이론 복습</a> · <a href="#sqld-applied-4">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-5"><fieldset><legend>5. 서점별 판매 행을 집계해 합계가 10권 이상인 서점만 보려 한다. 조건을 넣는 위치는?</legend>
+
+<label><input type="radio" name="sqld-basic-5" value="1"><span>1. HAVING SUM(qty) &gt;= 10</span></label>
+<label><input type="radio" name="sqld-basic-5" value="2"><span>2. WHERE SUM(qty) &gt;= 10</span></label>
+<label><input type="radio" name="sqld-basic-5" value="3"><span>3. ORDER BY qty &gt;= 10</span></label>
+<label><input type="radio" name="sqld-basic-5" value="4"><span>4. WHERE qty &gt;= 10</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · HAVING SUM(qty) &gt;= 10</strong></p><p>조건의 단위가 판매 한 건이 아니라 서점별 합계다. WHERE qty &gt;= 10은 6권씩 두 번 판매해 합계가 12인 서점을 놓친다.</p><p>판매 6권 두 건이 대표 반례다. WHERE qty&gt;=10이면 둘 다 사라져 합계 12를 볼 수 없다. 집계한 다음 10권 기준을 적용해야 서점이 남는다.</p><p><a href="sqld-theory.html#chapter-5">그룹과 집계 조건 이론 복습</a> · <a href="#sqld-applied-5">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-6"><fieldset><legend>6. 점수가 91, 91, 87이다. 점수 내림차순에서 87점의 RANK와 DENSE_RANK는?</legend>
+
+<label><input type="radio" name="sqld-basic-6" value="1"><span>1. 2와 2</span></label>
+<label><input type="radio" name="sqld-basic-6" value="2"><span>2. 2와 3</span></label>
+<label><input type="radio" name="sqld-basic-6" value="3"><span>3. 3과 2</span></label>
+<label><input type="radio" name="sqld-basic-6" value="4"><span>4. 3과 3</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 3과 2</strong></p><p>RANK는 앞선 두 행을 세어 3위를 준다. DENSE_RANK는 서로 다른 높은 점수 91 하나를 세어 2위를 준다.</p><p>정렬된 세 행의 RANK는 1,1,3이고 DENSE_RANK는 1,1,2다. ROW_NUMBER라면 동점도 서로 다른 행 번호를 받는다.</p><p><a href="sqld-theory.html#chapter-7">순위와 동점 이론 복습</a> · <a href="#sqld-applied-6">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-7"><fieldset><legend>7. 후보 번호는 1, 2이고 제외 목록은 2, NULL이다. 다음 NOT IN 쿼리가 반환하는 후보는?</legend>
+<pre><code>SELECT c.id FROM candidates c
+WHERE c.id NOT IN (SELECT e.id FROM excluded e);</code></pre>
+<label><input type="radio" name="sqld-basic-7" value="1"><span>1. 1만</span></label>
+<label><input type="radio" name="sqld-basic-7" value="2"><span>2. 2만</span></label>
+<label><input type="radio" name="sqld-basic-7" value="3"><span>3. 1과 2</span></label>
+<label><input type="radio" name="sqld-basic-7" value="4"><span>4. 없음</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 없음</strong></p><p>1은 2와 다르지만 NULL과 다른지는 UNKNOWN이다. 2는 제외 목록과 일치한다. 두 행 모두 WHERE가 요구하는 TRUE를 얻지 못한다.</p><p>후보 1을 대입하면 ‘1&lt;&gt;2 AND 1&lt;&gt;NULL’은 TRUE AND UNKNOWN이다. 후보 2를 대입하면 첫 비교가 FALSE다. 두 경우 모두 WHERE를 통과하지 못한다.</p><p><a href="sqld-theory.html#chapter-6">서브쿼리와 NULL 이론 복습</a> · <a href="#sqld-applied-7">같은 주제의 응용 문제</a></p></details></article>
+<article class="question" id="sqld-basic-8"><fieldset><legend>8. 두 계좌 사이의 이체에서 출금과 입금이 모두 반영되거나 모두 취소되어야 한다. 어느 성질인가?</legend>
+
+<label><input type="radio" name="sqld-basic-8" value="1"><span>1. 격리성</span></label>
+<label><input type="radio" name="sqld-basic-8" value="2"><span>2. 원자성</span></label>
+<label><input type="radio" name="sqld-basic-8" value="3"><span>3. 영속성</span></label>
+<label><input type="radio" name="sqld-basic-8" value="4"><span>4. 정렬 안정성</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 원자성</strong></p><p>한 거래를 구성하는 작업의 일부만 남지 않아야 한다는 요구가 원자성이다. 커밋 후 장애에도 기록이 유지되는 성질은 영속성이다.</p><p>출금만 쓰고 입금 전에 장애가 난 상황을 가정한다. 둘 중 하나만 남길 수 없다는 요구가 원자성이고, 커밋 성공을 알린 뒤 두 기록이 보존되는 요구는 영속성이다.</p><p><a href="sqld-theory.html#chapter-10">트랜잭션 이론 복습</a> · <a href="#sqld-applied-8">같은 주제의 응용 문제</a></p></details></article>
+<a href="#content">시험·난이도 다시 선택</a></section>
+<section id="sqld-applied"><h2>SQLD 응용 8문항</h2>
+<article class="question" id="sqld-applied-1"><fieldset><legend>1. 사원번호와 사내메일이 각각 유일하고 NULL이 될 수 없다. 다른 유일성 규칙은 없다. (사원번호, 사내메일)을 후보키라고 할 수 있는가?</legend>
+
+<label><input type="radio" name="sqld-applied-1" value="1"><span>1. 두 열의 길이가 같으면 가능하다</span></label>
+<label><input type="radio" name="sqld-applied-1" value="2"><span>2. 두 열을 합치면 유일성 자체가 사라진다</span></label>
+<label><input type="radio" name="sqld-applied-1" value="3"><span>3. 기본키로 지정할 때만 후보키가 된다</span></label>
+<label><input type="radio" name="sqld-applied-1" value="4"><span>4. 한 열을 빼도 유일해서 최소성이 없다</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 한 열을 빼도 유일해서 최소성이 없다</strong></p><p>복합 값은 행을 구별하므로 슈퍼키다. 하지만 사원번호만으로도, 사내메일만으로도 유일하므로 두 열의 조합은 후보키가 될 수 없다.</p><p>(사원번호, 사내메일)에 여러 행이 중복될 수 없는 이유는 각 열 하나로도 유일하기 때문이다. 바로 그 이유로 열 두 개를 모두 유지해야 할 필요가 없다.</p><p><a href="sqld-theory.html#chapter-2">식별자 이론 복습</a> · <a href="#sqld-basic-1">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-2"><fieldset><legend>2. 사물함 표에는 사물함번호(PK), 구역코드, 구역관리자가 있다. 한 구역에 여러 사물함이 있고 구역마다 관리자는 한 명이다. 관리자를 한 곳에서 갱신하려면?</legend>
+
+<label><input type="radio" name="sqld-applied-2" value="1"><span>1. 사물함번호를 관리자 이름으로 교체</span></label>
+<label><input type="radio" name="sqld-applied-2" value="2"><span>2. 관리자를 각 사물함에 두 번 저장</span></label>
+<label><input type="radio" name="sqld-applied-2" value="3"><span>3. 구역(구역코드, 관리자)을 분리하고 사물함에 구역코드를 유지</span></label>
+<label><input type="radio" name="sqld-applied-2" value="4"><span>4. 구역코드를 모두 삭제</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 구역(구역코드, 관리자)을 분리하고 사물함에 구역코드를 유지</strong></p><p>사물함번호 → 구역코드 → 관리자의 이행 종속이 있다. 구역 표에서 관리자 한 행을 고치고 사물함은 외래키로 이어야 연결 정보도 보존된다.</p><p>구역 관리자 교체 시 구역 표의 한 행만 바꾼다. 사물함 표에서 구역코드까지 지우면 변경은 쉬워져도 사물함이 어느 구역인지 알아낼 연결을 잃는다.</p><p><a href="sqld-theory.html#chapter-2">함수 종속과 정규화 이론 복습</a> · <a href="#sqld-basic-2">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-3"><fieldset><legend>3. 측정값 0, NULL, 12에 대해 다음 SQL이 돌려주는 두 평균은?</legend>
+<div class="data-sheet"><table><caption>sample · 측정값</caption><thead><tr><th scope="col">v</th></tr></thead><tbody><tr><td>0</td></tr><tr><td>NULL</td></tr><tr><td>12</td></tr></tbody></table></div><pre><code>SELECT AVG(COALESCE(v, 0)),
+       COALESCE(AVG(v), 0)
+FROM sample;</code></pre>
+<label><input type="radio" name="sqld-applied-3" value="1"><span>1. 4와 6</span></label>
+<label><input type="radio" name="sqld-applied-3" value="2"><span>2. 6과 4</span></label>
+<label><input type="radio" name="sqld-applied-3" value="3"><span>3. 4와 4</span></label>
+<label><input type="radio" name="sqld-applied-3" value="4"><span>4. 6과 6</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 4와 6</strong></p><p>첫 식은 각 행의 결측을 먼저 0으로 바꾸므로 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>12</mn><mn>3</mn></mfrac><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{12}{3}=4</annotation></semantics></math></span>다. 두 번째 식은 AVG가 이미 6을 반환해 바깥 COALESCE가 그대로 6을 돌려준다. 대치 시점에 따라 분모가 달라진다.</p><p>모든 값이 NULL인 그룹으로 바꾸어 생각해 보자. AVG(v)는 NULL이므로 바깥 COALESCE가 그때 비로소 작동한다. 이 문제처럼 유효한 측정값이 있으면 그 평균은 그대로다.</p><p><a href="sqld-theory.html#chapter-4">NULL과 집계 이론 복습</a> · <a href="#sqld-basic-3">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-4"><fieldset><legend>4. 아래 표에서 반납한 대출(Y)만 세되 대출이 없는 회원도 0건으로 남기고 싶다. 아래 빈칸을 채울 방법은?</legend>
+<div class="data-sheet"><table><caption>members · 회원</caption><thead><tr><th scope="col">id</th><th scope="col">이름</th></tr></thead><tbody><tr><td>1</td><td>지우</td></tr><tr><td>2</td><td>민서</td></tr></tbody></table></div><div class="data-sheet"><table><caption>rentals · 대출</caption><thead><tr><th scope="col">rid</th><th scope="col">member_id</th><th scope="col">done</th></tr></thead><tbody><tr><td>81</td><td>1</td><td>Y</td></tr><tr><td>82</td><td>1</td><td>N</td></tr></tbody></table></div><pre><code>SELECT m.id, COUNT(r.rid)
+FROM members m
+LEFT JOIN rentals r ON r.member_id = m.id
+/* 조건을 적용할 위치를 고르세요 */
+GROUP BY m.id;</code></pre>
+<label><input type="radio" name="sqld-applied-4" value="1"><span>1. GROUP BY 뒤에 WHERE r.done=&#x27;Y&#x27; 추가</span></label>
+<label><input type="radio" name="sqld-applied-4" value="2"><span>2. WHERE r.done=&#x27;Y&#x27;를 GROUP BY 앞에 추가</span></label>
+<label><input type="radio" name="sqld-applied-4" value="3"><span>3. ON의 회원 일치 조건에 AND r.done=&#x27;Y&#x27; 추가</span></label>
+<label><input type="radio" name="sqld-applied-4" value="4"><span>4. LEFT JOIN을 INNER JOIN으로 변경</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · ON의 회원 일치 조건에 AND r.done=&#x27;Y&#x27; 추가</strong></p><p>ON에서 반납 기록만 매칭하면 미대출 회원도 왼쪽 행으로 보존된다. WHERE에서 검사하면 NULL로 채워진 미대출 회원이 탈락한다. 결과는 지우 1건, 민서 0건이다.</p><p>WHERE에 done=&#x27;Y&#x27;를 쓰면 NULL 확장 행이 사라진다. WHERE에 OR rid IS NULL을 덧붙여도 미반납 기록만 있는 회원은 매칭이 이미 일어났으므로 빠질 수 있다.</p><p><a href="sqld-theory.html#chapter-5">외부 조인 이론 복습</a> · <a href="#sqld-basic-4">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-5"><fieldset><legend>5. 판매 표에서 취소 행을 제외한 뒤 아래 쿼리를 실행한다. 어떤 서점이 남는가?</legend>
+<div class="data-sheet"><table><caption>sales · 판매</caption><thead><tr><th scope="col">shop</th><th scope="col">qty</th><th scope="col">state</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>OK</td></tr><tr><td>A</td><td>9</td><td>CANCEL</td></tr><tr><td>B</td><td>4</td><td>OK</td></tr><tr><td>B</td><td>6</td><td>OK</td></tr><tr><td>C</td><td>8</td><td>OK</td></tr></tbody></table></div><pre><code>SELECT shop
+FROM sales
+WHERE state = &#x27;OK&#x27;
+GROUP BY shop
+HAVING SUM(qty) &gt;= 10;</code></pre>
+<label><input type="radio" name="sqld-applied-5" value="1"><span>1. A와 B</span></label>
+<label><input type="radio" name="sqld-applied-5" value="2"><span>2. B와 C</span></label>
+<label><input type="radio" name="sqld-applied-5" value="3"><span>3. A만</span></label>
+<label><input type="radio" name="sqld-applied-5" value="4"><span>4. B만</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · B만</strong></p><p>A의 9권은 취소이므로 집계 전에 빠져 A 합계는 3이다. B는 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">4+6=10</annotation></semantics></math></span>으로 기준에 딱 맞고, C는 8이다. 부등호가 &gt;=라서 B가 남는다.</p><p>WHERE 이후의 행 목록을 먼저 만들면 (A,3), (B,4), (B,6), (C,8)이다. 여기서 팀별 합계를 비교해야 하며, 취소를 거르기 전에 합하면 A도 잘못 남는다.</p><p><a href="sqld-theory.html#chapter-5">그룹과 집계 조건 이론 복습</a> · <a href="#sqld-basic-5">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-6"><fieldset><legend>6. 아래 시도 기록에서 센서별 최신 기록 한 행을 뽑되 시각이 같으면 seq가 큰 행을 택한다. 어떤 번호식을 적용한 뒤 바깥 쿼리에서 1을 골라야 하는가?</legend>
+<div class="data-sheet"><table><caption>시도 기록 · seq는 고유한 번호</caption><thead><tr><th scope="col">sensor</th><th scope="col">stamp</th><th scope="col">seq</th></tr></thead><tbody><tr><td>S</td><td>08:10</td><td>1</td></tr><tr><td>S</td><td>08:12</td><td>2</td></tr><tr><td>S</td><td>08:12</td><td>3</td></tr><tr><td>T</td><td>08:09</td><td>4</td></tr></tbody></table></div>
+<label><input type="radio" name="sqld-applied-6" value="1"><span>1. RANK() OVER (ORDER BY stamp DESC)</span></label>
+<label><input type="radio" name="sqld-applied-6" value="2"><span>2. ROW_NUMBER() OVER (PARTITION BY sensor ORDER BY stamp DESC, seq DESC)</span></label>
+<label><input type="radio" name="sqld-applied-6" value="3"><span>3. DENSE_RANK() OVER (PARTITION BY sensor ORDER BY stamp DESC)</span></label>
+<label><input type="radio" name="sqld-applied-6" value="4"><span>4. ROW_NUMBER() OVER (ORDER BY seq DESC)</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · ROW_NUMBER() OVER (PARTITION BY sensor ORDER BY stamp DESC, seq DESC)</strong></p><p>센서별로 번호를 새로 매기고 시각과 고유한 seq 순으로 동점을 해소한다. S는 seq 3, T는 seq 4가 남는다. 시각만으로 DENSE_RANK를 계산하면 S에서 두 행이 공동 1위다.</p><p>S의 최신 시각에는 seq 2와 3이 함께 있다. 시각 내림차순만 쓰면 동점의 선택이 고정되지 않는다. 두 번째 정렬 기준을 추가한 뒤 센서마다 첫 행 하나를 고른다.</p><p><a href="sqld-theory.html#chapter-7">순위와 동점 이론 복습</a> · <a href="#sqld-basic-6">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-7"><fieldset><legend>7. 후보 번호가 1, 2이고 제외 목록이 2, NULL인 두 표에서 ‘제외 목록과 번호가 일치하는 행이 없는 후보’를 남기려고 다음 쿼리를 썼다. 결과는?</legend>
+<pre><code>SELECT c.id FROM candidates c
+WHERE NOT EXISTS (
+  SELECT 1 FROM excluded e WHERE e.id = c.id
+);</code></pre>
+<label><input type="radio" name="sqld-applied-7" value="1"><span>1. 1만</span></label>
+<label><input type="radio" name="sqld-applied-7" value="2"><span>2. 2만</span></label>
+<label><input type="radio" name="sqld-applied-7" value="3"><span>3. 두 후보 모두</span></label>
+<label><input type="radio" name="sqld-applied-7" value="4"><span>4. 없음</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 1만</strong></p><p>후보 1에 대해 e.id=1이 참인 제외 행은 없으므로 NOT EXISTS가 참이다. 후보 2는 일치 행이 있다. 제외 목록의 NULL은 어느 후보와도 등호가 참이 되지 않는다.</p><p>제외 행의 NULL은 조건 e.id=c.id를 TRUE로 만들 수 없다. NOT EXISTS는 안쪽 행의 개수가 0인지 검사하므로 목록 전체와 부등호로 비교하는 NOT IN과 계산 경로가 다르다.</p><p><a href="sqld-theory.html#chapter-6">서브쿼리와 NULL 이론 복습</a> · <a href="#sqld-basic-7">같은 주제의 기본 문제</a></p></details></article>
+<article class="question" id="sqld-applied-8"><fieldset><legend>8. 재고가 20개다. 한 트랜잭션에서 3개를 차감하고 저장점 s를 만든 뒤 5개를 차감했다. ROLLBACK TO s 뒤 2개를 더하고 COMMIT했다. 최종 수량은?</legend>
+
+<label><input type="radio" name="sqld-applied-8" value="1"><span>1. 14개</span></label>
+<label><input type="radio" name="sqld-applied-8" value="2"><span>2. 17개</span></label>
+<label><input type="radio" name="sqld-applied-8" value="3"><span>3. 19개</span></label>
+<label><input type="radio" name="sqld-applied-8" value="4"><span>4. 22개</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 19개</strong></p><p>처음 차감한 뒤 저장점의 값은 17이다. 저장점 이후의 5개 차감만 취소되고, 2개를 더해 19가 확정된다. 처음 20으로 되돌리는 것은 전체 롤백이다.</p><p>수량의 흐름은 20 → 17(저장점) → 12 → 17 → 19다. 마지막 COMMIT은 2개를 더하는 연산이 아니라 그 시점의 결과를 확정하는 명령이다.</p><p><a href="sqld-theory.html#chapter-10">트랜잭션 이론 복습</a> · <a href="#sqld-basic-8">같은 주제의 기본 문제</a></p></details></article>
+<a href="#content">시험·난이도 다시 선택</a></section>
+<details class="card"><summary>문제 구성과 참고 범위</summary><p>ADsP 32~51회, SQLD 45~63회 비공식 복원 목록을 참고해 개념을 골랐습니다. 사례·데이터·선택지·해설은 이 공부책을 위해 작성했습니다. 난이도는 이 책의 학습 순서입니다.</p><p><a href="past-exams.html#sources">최근 회차 개념 복습</a></p></details>
+</main>
+<footer><div class="wrap reading"><a href="index.html">공부책 홈</a></div></footer>
+</body>
+</html>

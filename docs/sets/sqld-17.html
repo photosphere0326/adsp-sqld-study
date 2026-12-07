@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141619"><meta name="color-scheme" content="dark">
+<title>SQLD 모의 17세트 | ADsP · SQLD 공부책</title><link rel="stylesheet" href="../study.css">
+<script src="../scoring.js" defer></script></head>
+<body><header class="site-header"><div class="wrap"><a class="brand" href="../index.html">ADsP · SQLD 공부책</a>
+<nav><a href="../mock-sets.html">모의 세트</a><a href="../topic-practice.html">주제별 문제집</a></nav></div></header>
+<div class="hero"><div class="wrap reading"><h1>SQLD 모의 17세트</h1><p>자체 제작 유형 반복 연습 · 50문항 · 90분. 선택한 답은 이 브라우저에 저장됩니다.</p></div></div>
+<main class="wrap reading" id="content"><p><a href="#grade">답안 채점으로 이동</a></p><form id="practice">
+<section data-section="데이터 모델링의 이해"><h2>데이터 모델링의 이해</h2>
+<article class="question"><fieldset id="q1" data-answer="1"><legend>1. 체험관 · 사물함 19개에 대해 관리번호와 봉인번호가 각각 유일하며 NULL이 없다. 둘 다 최소 식별자이고 관리번호를 기본키로 선택했다. 봉인번호는?</legend>
+
+<label><input type="radio" name="q1" value="1"><span>1. 대체키</span></label>
+<label><input type="radio" name="q1" value="2"><span>2. 복합키</span></label>
+<label><input type="radio" name="q1" value="3"><span>3. 외래키</span></label>
+<label><input type="radio" name="q1" value="4"><span>4. 비식별 속성만 가능</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 대체키</strong></p><p>후보키 중 기본키로 선택하지 않은 키는 대체키다.</p><p>최소성과 유일성을 만족하는 시점에 두 번호 모두 후보키다. 기본키를 선택하고 나면 나머지 후보키가 대체키가 된다. 다른 표를 참조한다는 조건은 제시되지 않았다.</p><p><a href="../sqld-theory.html#chapter-2">이론서 2장 복습</a></p></details></article>
+<article class="question"><fieldset id="q2" data-answer="4"><legend>2. 회원 19명은 각각 수업 3개에 참여한다. 회원·수업 쌍이 한 번씩 등장하는 교차 엔터티의 행 수는?</legend>
+
+<label><input type="radio" name="q2" value="1"><span>1. 60행</span></label>
+<label><input type="radio" name="q2" value="2"><span>2. 51행</span></label>
+<label><input type="radio" name="q2" value="3"><span>3. 48행</span></label>
+<label><input type="radio" name="q2" value="4"><span>4. 57행</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 57행</strong></p><p>각 참여가 교차 엔터티의 한 행이므로 회원 수에 3을 곱한다.</p><p>한 회원이 만드는 세 쌍은 서로 다른 행이다. 학생과 수업의 개수를 더하면 참여 횟수가 아닌 두 종류의 대상 수를 세게 된다.</p><p><a href="../sqld-theory.html#chapter-1">이론서 1장 복습</a></p></details></article>
+<article class="question"><fieldset id="q3" data-answer="4"><legend>3. 체험관 · 각 반에서 좌석 1~19번을 쓴다. 좌석은 (반번호, 좌석번호)로만 유일하다. 어느 키가 최소성을 만족하는가?</legend>
+
+<label><input type="radio" name="q3" value="1"><span>1. 반번호와 좌석번호와 청소일</span></label>
+<label><input type="radio" name="q3" value="2"><span>2. 좌석번호</span></label>
+<label><input type="radio" name="q3" value="3"><span>3. 반번호</span></label>
+<label><input type="radio" name="q3" value="4"><span>4. 반번호와 좌석번호</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 반번호와 좌석번호</strong></p><p>두 열을 모두 써야 다른 반의 같은 번호를 구분한다. 청소일은 유일성에 필요 없다.</p><p>반번호만 남기면 한 반 안의 좌석들이 겹친다. 좌석번호만 남기면 반이 다르고 번호가 같은 좌석들이 겹친다. 청소일을 덧붙인 조합은 유일할 수 있어도 최소성 검사에서 탈락한다.</p><p><a href="../sqld-theory.html#chapter-2">이론서 2장 복습</a></p></details></article>
+<article class="question"><fieldset id="q4" data-answer="1"><legend>4. 체험관 · 개념 모델에서 정리한 예약을 구현하며 19일치 자료마다 물리 파티션을 두기로 했다. 모델링 단계는?</legend>
+
+<label><input type="radio" name="q4" value="1"><span>1. 물리 모델링</span></label>
+<label><input type="radio" name="q4" value="2"><span>2. 요구 수집</span></label>
+<label><input type="radio" name="q4" value="3"><span>3. 논리 모델링</span></label>
+<label><input type="radio" name="q4" value="4"><span>4. 개념 모델링</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 물리 모델링</strong></p><p>파티션은 실제 저장·접근 구조를 정하는 물리 설계다.</p><p>예약이라는 업무 대상을 찾는 일은 개념 설계, 속성과 키를 정하는 일은 논리 설계다. 물리 파티션의 간격은 실제 DBMS가 데이터를 저장하고 읽는 방식에 영향을 준다.</p><p><a href="../sqld-theory.html#chapter-1">이론서 1장 복습</a></p></details></article>
+<article class="question"><fieldset id="q5" data-answer="1"><legend>5. 체험관 · 유일한 후보키가 (수업, 회차)다. 수업→수업명이며 여러 수업이 각각 19회 열린다. 모든 값이 원자값일 때 가장 먼저 위반하는 정규형은?</legend>
+
+<label><input type="radio" name="q5" value="1"><span>1. 제2정규형</span></label>
+<label><input type="radio" name="q5" value="2"><span>2. 제3정규형만 위반</span></label>
+<label><input type="radio" name="q5" value="3"><span>3. 제1정규형</span></label>
+<label><input type="radio" name="q5" value="4"><span>4. 어떤 정규형도 위반하지 않음</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 제2정규형</strong></p><p>비주요 속성이 복합 후보키 일부에만 종속되어 제2정규형을 만족하지 못한다.</p><p>회차만 달라도 수업명은 그대로다. 수업(수업, 수업명)과 개설(수업, 회차)로 나누면 수업명을 한 번만 관리한다. 제1정규형 여부는 열 안의 값이 원자적인지로 따로 판단한다.</p><p><a href="../sqld-theory.html#chapter-2">이론서 2장 복습</a></p></details></article>
+<article class="question"><fieldset id="q6" data-answer="2"><legend>6. 부모 19행 각각에 자식 행 2개가 있다. 다른 종속 테이블 없이 부모 전체를 지우고 ON DELETE CASCADE가 적용되면 삭제되는 자식 행 수는?</legend>
+
+<label><input type="radio" name="q6" value="1"><span>1. 40행</span></label>
+<label><input type="radio" name="q6" value="2"><span>2. 38행</span></label>
+<label><input type="radio" name="q6" value="3"><span>3. 32행</span></label>
+<label><input type="radio" name="q6" value="4"><span>4. 44행</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 38행</strong></p><p>외래키가 가리키던 각 부모의 자식 2개가 함께 삭제된다.</p><p>부모까지 포함하면 57행이지만 문제는 자식만 묻는다. CASCADE 대신 삭제 제한 조건이 걸려 있다면 부모 삭제 자체가 거부될 수도 있다.</p><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q7" data-answer="2"><legend>7. 체험관 · 신청자 19명은 같은 지점에 속한다. 신청 표에 지점 전화를 반복 저장해 한 행만 고치면 서로 다른 전화가 남는다. 이상 현상은?</legend>
+
+<label><input type="radio" name="q7" value="1"><span>1. 삭제 이상</span></label>
+<label><input type="radio" name="q7" value="2"><span>2. 갱신 이상</span></label>
+<label><input type="radio" name="q7" value="3"><span>3. 참조 무결성 유지</span></label>
+<label><input type="radio" name="q7" value="4"><span>4. 삽입 이상</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 갱신 이상</strong></p><p>같은 사실을 여러 곳에서 중복 관리하면서 일부 사본만 바뀌었다.</p><p>같은 지점의 전화가 서로 다른 두 값으로 남았으므로 수정 과정의 문제다. 지점만 새로 등록할 수 없다면 삽입 이상, 마지막 신청 삭제와 함께 지점 정보가 사라진다면 삭제 이상이다.</p><p><a href="../sqld-theory.html#chapter-2">이론서 2장 복습</a></p></details></article>
+<article class="question"><fieldset id="q8" data-answer="3"><legend>8. 코드 한 개에 설명이 하나다. 거래 76행이 코드 19종을 참조한다. 설명을 코드 표로 분리하면 코드 표의 설명 값은 몇 행에 저장되는가?</legend>
+
+<label><input type="radio" name="q8" value="1"><span>1. 21행</span></label>
+<label><input type="radio" name="q8" value="2"><span>2. 13행</span></label>
+<label><input type="radio" name="q8" value="3"><span>3. 19행</span></label>
+<label><input type="radio" name="q8" value="4"><span>4. 25행</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 19행</strong></p><p>반복되는 거래 수가 아닌 서로 다른 코드 수만큼 저장한다.</p><p>분리 전에는 설명이 거래 76행에 반복된다. 분리 후에는 코드 19행에서 설명을 관리하고 거래 쪽에는 연결할 코드만 남긴다.</p><p><a href="../sqld-theory.html#chapter-2">이론서 2장 복습</a></p></details></article>
+<article class="question"><fieldset id="q9" data-answer="2"><legend>9. 체험관 · 마감된 19개 주문의 금액을 수량×단가로 계산한다. 계산으로 얻는 금액의 속성 분류는?</legend>
+
+<label><input type="radio" name="q9" value="1"><span>1. 식별 관계</span></label>
+<label><input type="radio" name="q9" value="2"><span>2. 파생 속성</span></label>
+<label><input type="radio" name="q9" value="3"><span>3. 설계 속성</span></label>
+<label><input type="radio" name="q9" value="4"><span>4. 기본 속성</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 파생 속성</strong></p><p>다른 속성의 값과 규칙으로 계산되는 속성이다.</p><p>단가와 수량을 원자료로 확보하면 주문금액을 다시 계산할 수 있다. 계산 결과를 성능 때문에 실제 열에 저장해도 도출 방식에 따른 속성 분류는 같다.</p><p><a href="../sqld-theory.html#chapter-1">이론서 1장 복습</a></p></details></article>
+<article class="question"><fieldset id="q10" data-answer="4"><legend>10. 체험관 · 직원 한 명은 부서를 반드시 하나 배정받는다. 직원에서 부서를 볼 때 참여 범위는?</legend>
+
+<label><input type="radio" name="q10" value="1"><span>1. 1..N</span></label>
+<label><input type="radio" name="q10" value="2"><span>2. 0..N</span></label>
+<label><input type="radio" name="q10" value="3"><span>3. 0..1</span></label>
+<label><input type="radio" name="q10" value="4"><span>4. 1..1</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 1..1</strong></p><p>최솟값은 필수면 1, 선택이면 0이다. 한 직원에게 허용하는 부서는 최대 하나다.</p><p>직원 한 명을 먼저 고정하고 연결할 부서의 최솟값과 최댓값을 순서대로 적는다. 한 부서에 직원이 여러 명 있을 수 있다는 사실은 반대 방향의 최대 참여 수에 해당한다.</p><p><a href="../sqld-theory.html#chapter-1">이론서 1장 복습</a></p></details></article>
+</section>
+<section data-section="SQL 기본 및 활용"><h2>SQL 기본 및 활용</h2>
+<article class="question"><fieldset id="q11" data-answer="3"><legend>11. 점수 내림차순의 공동 1위 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT RANK() OVER (ORDER BY pts DESC) AS r
+  FROM logs WHERE pts IS NOT NULL
+) t WHERE r=1;</code></pre>
+<label><input type="radio" name="q11" value="1"><span>1. 0</span></label>
+<label><input type="radio" name="q11" value="2"><span>2. 3</span></label>
+<label><input type="radio" name="q11" value="3"><span>3. 1</span></label>
+<label><input type="radio" name="q11" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 1</strong></p><p>최고점과 같은 모든 행이 1위를 공유한다. 순위 계산 전 NULL을 제외했다.</p><div class="data-sheet"><table><caption>점수별 동점 수와 해당 순위</caption><thead><tr><th scope="col">pts</th><th scope="col">동점수</th><th scope="col">순위</th></tr></thead><tbody><tr><td>25</td><td>1</td><td>1</td></tr><tr><td>23</td><td>1</td><td>2</td></tr><tr><td>21</td><td>2</td><td>3</td></tr><tr><td>19</td><td>2</td><td>5</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q12" data-answer="1"><legend>12. 두 표의 모든 조합 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM teams CROSS JOIN logs;</code></pre>
+<label><input type="radio" name="q12" value="1"><span>1. 32</span></label>
+<label><input type="radio" name="q12" value="2"><span>2. 33</span></label>
+<label><input type="radio" name="q12" value="3"><span>3. 36</span></label>
+<label><input type="radio" name="q12" value="4"><span>4. 34</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 32</strong></p><p>조인 조건이 없어 팀 수와 기록 수를 곱한다. 같은 team 값인지 검사하지 않는다.</p><div class="data-sheet"><table><caption>각 팀과 짝지을 수 있는 기록 수</caption><thead><tr><th scope="col">team</th><th scope="col">조합수</th></tr></thead><tbody><tr><td>1</td><td>8</td></tr><tr><td>2</td><td>8</td></tr><tr><td>3</td><td>8</td></tr><tr><td>4</td><td>8</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q13" data-answer="4"><legend>13. 각 팀의 두 번째 기록까지 남기면 몇 행인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT ROW_NUMBER() OVER (PARTITION BY team
+    ORDER BY id) AS n FROM logs
+) t WHERE n&lt;=2;</code></pre>
+<label><input type="radio" name="q13" value="1"><span>1. 7</span></label>
+<label><input type="radio" name="q13" value="2"><span>2. 1</span></label>
+<label><input type="radio" name="q13" value="3"><span>3. 2</span></label>
+<label><input type="radio" name="q13" value="4"><span>4. 4</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 4</strong></p><p>팀별로 id 순서를 매긴다. 팀 크기와 2 중 작은 수를 팀마다 합산한다.</p><div class="data-sheet"><table><caption>팀별 id 순서 · 번호 1과 2만 남김</caption><thead><tr><th scope="col">team</th><th scope="col">id</th><th scope="col">번호</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2</td></tr><tr><td>2</td><td>4</td><td>3</td></tr><tr><td>2</td><td>8</td><td>4</td></tr><tr><td>3</td><td>3</td><td>1</td></tr><tr><td>3</td><td>5</td><td>2</td></tr><tr><td>3</td><td>6</td><td>3</td></tr><tr><td>3</td><td>7</td><td>4</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q14" data-answer="4"><legend>14. 관리자가 staff 계정에 logs 조회 권한을 부여하려 한다. 사용할 문장은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+
+<label><input type="radio" name="q14" value="1"><span>1. GRANT SELECT ON logs FROM staff</span></label>
+<label><input type="radio" name="q14" value="2"><span>2. REVOKE SELECT ON logs TO staff</span></label>
+<label><input type="radio" name="q14" value="3"><span>3. REVOKE SELECT ON logs FROM staff</span></label>
+<label><input type="radio" name="q14" value="4"><span>4. GRANT SELECT ON logs TO staff</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · GRANT SELECT ON logs TO staff</strong></p><p>권한 부여는 GRANT … TO, 회수는 REVOKE … FROM을 사용한다.</p><p>대상 객체는 ON 뒤의 logs, 대상 사용자는 TO 또는 FROM 뒤의 staff다. 조회만 허용할 때 필요한 권한은 SELECT이며 데이터를 수정할 권한까지 줄 이유는 없다.</p><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q15" data-answer="4"><legend>15. 잔액 170에서 4를 더하고 SAVEPOINT p를 만들었다. 그 뒤 9를 빼고 ROLLBACK TO p, 이어서 2를 뺀 후 COMMIT했다. 최종 잔액은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+
+<label><input type="radio" name="q15" value="1"><span>1. 171</span></label>
+<label><input type="radio" name="q15" value="2"><span>2. 170</span></label>
+<label><input type="radio" name="q15" value="3"><span>3. 173</span></label>
+<label><input type="radio" name="q15" value="4"><span>4. 172</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 172</strong></p><p>저장점에는 잔액 174가 기록된다. 9를 뺀 작업만 취소하고 2를 빼서 172가 남는다.</p><p>잔액 흐름은 170 → 174(저장점) → 165 → 174(저장점 복구) → 172다. COMMIT은 마지막 상태를 확정한다.</p><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q16" data-answer="4"><legend>16. 두 건 이상 기록한 팀의 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT team FROM logs GROUP BY team
+  HAVING COUNT(*) &gt;= 2
+) t;</code></pre>
+<label><input type="radio" name="q16" value="1"><span>1. 1</span></label>
+<label><input type="radio" name="q16" value="2"><span>2. 6</span></label>
+<label><input type="radio" name="q16" value="3"><span>3. 0</span></label>
+<label><input type="radio" name="q16" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 2</strong></p><p>팀별 전체 기록 수가 2 이상인 그룹만 남긴 뒤 바깥에서 그룹 수를 센다.</p><div class="data-sheet"><table><caption>HAVING을 통과한 팀</caption><thead><tr><th scope="col">team</th><th scope="col">건수</th></tr></thead><tbody><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>4</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q17" data-answer="3"><legend>17. 아래 교집합의 크기는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT team FROM logs WHERE pts IS NULL
+  INTERSECT
+  SELECT team FROM logs WHERE pts IS NOT NULL
+) t;</code></pre>
+<label><input type="radio" name="q17" value="1"><span>1. 4</span></label>
+<label><input type="radio" name="q17" value="2"><span>2. 6</span></label>
+<label><input type="radio" name="q17" value="3"><span>3. 2</span></label>
+<label><input type="radio" name="q17" value="4"><span>4. 1</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 2</strong></p><p>미입력 기록도 있고 입력된 기록도 있는 팀을 한 번씩 센다.</p><div class="data-sheet"><table><caption>두 집합에 함께 등장한 팀</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>2</td></tr><tr><td>3</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q18" data-answer="3"><legend>18. 어느 행들이 경계값을 통과하는지 세어 보자.</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs
+WHERE pts BETWEEN 21 AND 23;</code></pre>
+<label><input type="radio" name="q18" value="1"><span>1. 5</span></label>
+<label><input type="radio" name="q18" value="2"><span>2. 7</span></label>
+<label><input type="radio" name="q18" value="3"><span>3. 3</span></label>
+<label><input type="radio" name="q18" value="4"><span>4. 4</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 3</strong></p><p>BETWEEN은 양 끝을 모두 포함한다. 범위 안 점수가 있는 행을 센다.</p><div class="data-sheet"><table><caption>양쪽 경계값을 포함한 기록</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th></tr></thead><tbody><tr><td>3</td><td>21</td></tr><tr><td>4</td><td>23</td></tr><tr><td>5</td><td>21</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-3">이론서 3장 복습</a></p></details></article>
+<article class="question"><fieldset id="q19" data-answer="2"><legend>19. 각 팀에서 첫 id와 마지막 id 사이의 차이 중 가장 큰 값은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT MAX(span) FROM (
+  SELECT MAX(id)-MIN(id) AS span
+  FROM logs GROUP BY team
+) t;</code></pre>
+<label><input type="radio" name="q19" value="1"><span>1. 9</span></label>
+<label><input type="radio" name="q19" value="2"><span>2. 7</span></label>
+<label><input type="radio" name="q19" value="3"><span>3. 8</span></label>
+<label><input type="radio" name="q19" value="4"><span>4. 6</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 7</strong></p><p>팀마다 마지막 id에서 첫 id를 뺀 다음 가장 큰 차이를 고른다. 기록이 하나인 팀의 차이는 0이다.</p><div class="data-sheet"><table><caption>각 팀의 시작·끝 id와 차이</caption><thead><tr><th scope="col">team</th><th scope="col">처음</th><th scope="col">끝</th><th scope="col">차이</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>8</td><td>7</td></tr><tr><td>3</td><td>3</td><td>7</td><td>4</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q20" data-answer="3"><legend>20. 가장 바쁜 팀의 기록 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT MAX(n) FROM (
+  SELECT team, COUNT(*) AS n
+  FROM logs GROUP BY team
+) t;</code></pre>
+<label><input type="radio" name="q20" value="1"><span>1. 2</span></label>
+<label><input type="radio" name="q20" value="2"><span>2. 7</span></label>
+<label><input type="radio" name="q20" value="3"><span>3. 4</span></label>
+<label><input type="radio" name="q20" value="4"><span>4. 8</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 4</strong></p><p>팀별 행 수를 먼저 구한 다음 그 수들의 최댓값을 택한다. 동률이어도 최댓값은 한 값이다.</p><div class="data-sheet"><table><caption>최댓값을 고르기 전의 팀별 결과</caption><thead><tr><th scope="col">team</th><th scope="col">기록수</th></tr></thead><tbody><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>4</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q21" data-answer="3"><legend>21. 활동 기록이 있는 등록 팀 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM teams t
+WHERE EXISTS (SELECT 1 FROM logs l
+              WHERE l.team=t.team);</code></pre>
+<label><input type="radio" name="q21" value="1"><span>1. 0</span></label>
+<label><input type="radio" name="q21" value="2"><span>2. 6</span></label>
+<label><input type="radio" name="q21" value="3"><span>3. 2</span></label>
+<label><input type="radio" name="q21" value="4"><span>4. 1</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 2</strong></p><p>EXISTS는 팀에 기록이 하나라도 있으면 한 번만 참이다.</p><div class="data-sheet"><table><caption>팀마다 일치하는 실제 기록 수 · 1 이상인 팀을 셈</caption><thead><tr><th scope="col">team</th><th scope="col">기록수</th></tr></thead><tbody><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>4</td></tr><tr><td>4</td><td>0</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q22" data-answer="4"><legend>22. 세 번째 기록까지의 누적 점수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT run FROM (
+  SELECT id, SUM(COALESCE(pts,0)) OVER (ORDER BY id
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS run
+  FROM logs
+) t WHERE id=3;</code></pre>
+<label><input type="radio" name="q22" value="1"><span>1. 37</span></label>
+<label><input type="radio" name="q22" value="2"><span>2. 39</span></label>
+<label><input type="radio" name="q22" value="3"><span>3. 41</span></label>
+<label><input type="radio" name="q22" value="4"><span>4. 40</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 40</strong></p><p>id 1, 2, 3의 점수를 더한다. 윈도 계산 후 바깥에서 세 번째 행만 꺼낸다.</p><div class="data-sheet"><table><caption>세 번째 행의 프레임에 들어간 값</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">더할값</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>19</td></tr><tr><td>2</td><td>NULL</td><td>0</td></tr><tr><td>3</td><td>21</td><td>21</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q23" data-answer="2"><legend>23. 필터 전후의 입력 건수 차이는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(pts)-COUNT(CASE WHEN pts&gt;22
+  THEN pts END) FROM logs;</code></pre>
+<label><input type="radio" name="q23" value="1"><span>1. 3</span></label>
+<label><input type="radio" name="q23" value="2"><span>2. 4</span></label>
+<label><input type="radio" name="q23" value="3"><span>3. 8</span></label>
+<label><input type="radio" name="q23" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 4</strong></p><p>전체 입력 건수에서 기준을 초과한 입력 건수를 뺀다. ELSE를 생략한 CASE의 나머지 결과는 NULL이다.</p><div class="data-sheet"><table><caption>전체 입력과 기준 초과 입력을 나란히 비교</caption><thead><tr><th scope="col">입력수</th><th scope="col">초과수</th></tr></thead><tbody><tr><td>6</td><td>2</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-4">이론서 4장 복습</a></p></details></article>
+<article class="question"><fieldset id="q24" data-answer="4"><legend>24. 평균점보다 점수가 높은 기록 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs
+WHERE pts &gt; (SELECT AVG(CAST(pts AS DECIMAL(12,2))) FROM logs);</code></pre>
+<label><input type="radio" name="q24" value="1"><span>1. 3</span></label>
+<label><input type="radio" name="q24" value="2"><span>2. 1</span></label>
+<label><input type="radio" name="q24" value="3"><span>3. 6</span></label>
+<label><input type="radio" name="q24" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 2</strong></p><p>점수를 소수형으로 변환해 평균의 소수부를 보존한다. 분모는 점수가 입력된 행 수다. 그 평균과 같은 점수는 엄격한 부등호 때문에 제외한다.</p><div class="data-sheet"><table><caption>평균을 초과한 행 · 평균은 표시만 반올림</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">전체평균</th></tr></thead><tbody><tr><td>4</td><td>23</td><td>21.33</td></tr><tr><td>7</td><td>25</td><td>21.33</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q25" data-answer="2"><legend>25. 새 점수 기록 한 행을 추가할 명령은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+
+<label><input type="radio" name="q25" value="1"><span>1. ALTER TABLE</span></label>
+<label><input type="radio" name="q25" value="2"><span>2. INSERT</span></label>
+<label><input type="radio" name="q25" value="3"><span>3. DELETE</span></label>
+<label><input type="radio" name="q25" value="4"><span>4. UPDATE</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · INSERT</strong></p><p>새 행을 만드는 DML이다.</p><p>행 개수가 늘면 INSERT, 행을 유지하며 값만 바뀌면 UPDATE, 행이 사라지면 DELETE다. 모든 행이 공유하는 열 정의를 바꾸려면 ALTER TABLE을 쓴다.</p><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q26" data-answer="3"><legend>26. CASE로 더한 평가점의 총합은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT SUM(CASE WHEN pts&gt;22
+  THEN 2 ELSE 1 END) FROM logs;</code></pre>
+<label><input type="radio" name="q26" value="1"><span>1. 7</span></label>
+<label><input type="radio" name="q26" value="2"><span>2. 13</span></label>
+<label><input type="radio" name="q26" value="3"><span>3. 10</span></label>
+<label><input type="radio" name="q26" value="4"><span>4. 14</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 10</strong></p><p>기준 초과는 행당 2, 나머지는 1이다. 미입력도 ELSE로 가서 1을 더한다.</p><div class="data-sheet"><table><caption>행마다 합계에 더하는 값</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">기여점수</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>1</td></tr><tr><td>2</td><td>NULL</td><td>1</td></tr><tr><td>3</td><td>21</td><td>1</td></tr><tr><td>4</td><td>23</td><td>2</td></tr><tr><td>5</td><td>21</td><td>1</td></tr><tr><td>6</td><td>NULL</td><td>1</td></tr><tr><td>7</td><td>25</td><td>2</td></tr><tr><td>8</td><td>19</td><td>1</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-4">이론서 4장 복습</a></p></details></article>
+<article class="question"><fieldset id="q27" data-answer="4"><legend>27. 미입력 점수와 미매칭을 함께 고르면 몇 행인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM teams t
+LEFT JOIN logs l ON l.team=t.team
+WHERE l.pts IS NULL;</code></pre>
+<label><input type="radio" name="q27" value="1"><span>1. 1</span></label>
+<label><input type="radio" name="q27" value="2"><span>2. 3</span></label>
+<label><input type="radio" name="q27" value="3"><span>3. 2</span></label>
+<label><input type="radio" name="q27" value="4"><span>4. 4</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 4</strong></p><p>실제로 존재하며 점수가 비어 있는 기록과 오른쪽에 일치 행이 없는 팀을 모두 센다.</p><div class="data-sheet"><table><caption>NULL 점수로 남은 행 · id도 NULL이면 미매칭</caption><thead><tr><th scope="col">team</th><th scope="col">id</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>NULL</td><td>NULL</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>6</td><td>NULL</td></tr><tr><td>4</td><td>NULL</td><td>NULL</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q28" data-answer="1"><legend>28. 마지막 두 기록의 이동합은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT total FROM (
+  SELECT id, SUM(COALESCE(pts,0)) OVER (ORDER BY id
+    ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS total
+  FROM logs
+) t WHERE id=(SELECT MAX(id) FROM logs);</code></pre>
+<label><input type="radio" name="q28" value="1"><span>1. 44</span></label>
+<label><input type="radio" name="q28" value="2"><span>2. 47</span></label>
+<label><input type="radio" name="q28" value="3"><span>3. 48</span></label>
+<label><input type="radio" name="q28" value="4"><span>4. 45</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 44</strong></p><p>프레임은 현재 행과 바로 앞 행이다. 마지막 id와 끝에서 두 번째 id의 점수를 더한다.</p><div class="data-sheet"><table><caption>마지막 행의 프레임에 들어간 값</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">더할값</th></tr></thead><tbody><tr><td>8</td><td>19</td><td>19</td></tr><tr><td>7</td><td>25</td><td>25</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q29" data-answer="1"><legend>29. OR와 AND를 적용한 결과 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs
+WHERE team=1 OR team=2 AND pts&gt;22;</code></pre>
+<label><input type="radio" name="q29" value="1"><span>1. 1</span></label>
+<label><input type="radio" name="q29" value="2"><span>2. 3</span></label>
+<label><input type="radio" name="q29" value="3"><span>3. 5</span></label>
+<label><input type="radio" name="q29" value="4"><span>4. 0</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 1</strong></p><p>AND를 먼저 처리한다. 팀 1은 점수와 무관하게 포함하고 팀 2에는 점수 조건을 적용한다.</p><div class="data-sheet"><table><caption>팀 1 전체와 기준을 넘은 팀 2</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>4</td><td>2</td><td>23</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-3">이론서 3장 복습</a></p></details></article>
+<article class="question"><fieldset id="q30" data-answer="3"><legend>30. 원래 표에 기록 한 건을 추가한 뒤 팀 4를 집계하면?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>INSERT INTO logs VALUES (100,4,20);
+SELECT COALESCE(SUM(pts),0) FROM logs WHERE team=4;</code></pre>
+<label><input type="radio" name="q30" value="1"><span>1. 19</span></label>
+<label><input type="radio" name="q30" value="2"><span>2. 21</span></label>
+<label><input type="radio" name="q30" value="3"><span>3. 20</span></label>
+<label><input type="radio" name="q30" value="4"><span>4. 23</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 20</strong></p><p>팀 4에는 기존 활동 기록이 없다. 입력한 행만 집계된다. 조회값은 변경 전 0, 변경 후 20다.</p><div class="data-sheet"><table><caption>이 문장이 바꾼 행</caption><thead><tr><th scope="col">id</th><th scope="col">변경 전 pts</th><th scope="col">변경 후 pts</th></tr></thead><tbody><tr><td>100</td><td>행 없음</td><td>20</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q31" data-answer="1"><legend>31. 팀별 최솟값을 합하면 얼마인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT SUM(v) FROM (
+  SELECT MIN(pts) AS v FROM logs GROUP BY team
+) t;</code></pre>
+<label><input type="radio" name="q31" value="1"><span>1. 40</span></label>
+<label><input type="radio" name="q31" value="2"><span>2. 39</span></label>
+<label><input type="radio" name="q31" value="3"><span>3. 42</span></label>
+<label><input type="radio" name="q31" value="4"><span>4. 44</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 40</strong></p><p>팀마다 NULL을 제외한 최솟값 하나를 구한다. 모든 값이 NULL인 팀의 결과는 바깥 SUM에서도 제외된다.</p><div class="data-sheet"><table><caption>바깥 SUM에 전달된 팀별 값</caption><thead><tr><th scope="col">team</th><th scope="col">최솟값</th></tr></thead><tbody><tr><td>2</td><td>19</td></tr><tr><td>3</td><td>21</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q32" data-answer="3"><legend>32. 미입력 점수에 기본값을 넣은 합은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT SUM(COALESCE(pts,17))
+FROM logs;</code></pre>
+<label><input type="radio" name="q32" value="1"><span>1. 160</span></label>
+<label><input type="radio" name="q32" value="2"><span>2. 161</span></label>
+<label><input type="radio" name="q32" value="3"><span>3. 162</span></label>
+<label><input type="radio" name="q32" value="4"><span>4. 165</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 162</strong></p><p>입력된 점수 합에 NULL의 개수×17을 더한다. 행별로 대치한 뒤 합산한다.</p><div class="data-sheet"><table><caption>NULL 대치 전후의 점수</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">합산값</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>19</td></tr><tr><td>2</td><td>NULL</td><td>17</td></tr><tr><td>3</td><td>21</td><td>21</td></tr><tr><td>4</td><td>23</td><td>23</td></tr><tr><td>5</td><td>21</td><td>21</td></tr><tr><td>6</td><td>NULL</td><td>17</td></tr><tr><td>7</td><td>25</td><td>25</td></tr><tr><td>8</td><td>19</td><td>19</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-4">이론서 4장 복습</a></p></details></article>
+<article class="question"><fieldset id="q33" data-answer="1"><legend>33. 성적표에서 최고 점수 행을 하나만 뽑는다. 동점이면 가장 작은 id를 선택한다. NULL은 미리 제외했다. 올바른 정렬은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+
+<label><input type="radio" name="q33" value="1"><span>1. ORDER BY pts DESC, id ASC</span></label>
+<label><input type="radio" name="q33" value="2"><span>2. ORDER BY id ASC, pts DESC</span></label>
+<label><input type="radio" name="q33" value="3"><span>3. ORDER BY pts ASC, id DESC</span></label>
+<label><input type="radio" name="q33" value="4"><span>4. ORDER BY pts ASC, id ASC</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · ORDER BY pts DESC, id ASC</strong></p><p>첫 정렬 기준이 점수 내림차순이어야 하고, 동점 안에서만 id 오름차순을 적용한다.</p><p>가령 (점수,id)가 (90,5), (90,2), (80,1)이면 첫 행은 (90,2)다. id를 먼저 정렬하면 가장 낮은 점수인 (80,1)이 선택될 수 있다.</p><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q34" data-answer="4"><legend>34. 한 팀 안에서 다음 기록이 없는 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT LEAD(id) OVER (PARTITION BY team ORDER BY id)
+    AS nxt FROM logs
+) t WHERE nxt IS NULL;</code></pre>
+<label><input type="radio" name="q34" value="1"><span>1. 1</span></label>
+<label><input type="radio" name="q34" value="2"><span>2. 0</span></label>
+<label><input type="radio" name="q34" value="3"><span>3. 3</span></label>
+<label><input type="radio" name="q34" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 2</strong></p><p>기록이 있는 팀마다 마지막 id 한 개가 다음 기록을 갖지 않는다.</p><div class="data-sheet"><table><caption>팀의 마지막 행은 다음 id가 NULL</caption><thead><tr><th scope="col">team</th><th scope="col">id</th><th scope="col">다음id</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td></tr><tr><td>2</td><td>4</td><td>8</td></tr><tr><td>2</td><td>8</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>5</td></tr><tr><td>3</td><td>5</td><td>6</td></tr><tr><td>3</td><td>6</td><td>7</td></tr><tr><td>3</td><td>7</td><td>NULL</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q35" data-answer="2"><legend>35. 기록이 몇 건 집계되는가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs;</code></pre>
+<label><input type="radio" name="q35" value="1"><span>1. 10</span></label>
+<label><input type="radio" name="q35" value="2"><span>2. 8</span></label>
+<label><input type="radio" name="q35" value="3"><span>3. 7</span></label>
+<label><input type="radio" name="q35" value="4"><span>4. 9</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 8</strong></p><p>COUNT(*)는 pts가 NULL인 행도 포함해 표의 모든 행을 센다.</p><div class="data-sheet"><table><caption>점수가 비어 있어도 id가 있는 원본 행</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q36" data-answer="1"><legend>36. ON에서 제한한 뒤 오른쪽 기본키를 센 값은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(l.id) FROM teams t
+LEFT JOIN logs l ON l.team=t.team
+  AND l.pts&gt;22;</code></pre>
+<label><input type="radio" name="q36" value="1"><span>1. 2</span></label>
+<label><input type="radio" name="q36" value="2"><span>2. 0</span></label>
+<label><input type="radio" name="q36" value="3"><span>3. 6</span></label>
+<label><input type="radio" name="q36" value="4"><span>4. 1</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 2</strong></p><p>연결되지 않은 팀도 남지만 NULL 확장 행의 l.id는 COUNT(l.id)에 기여하지 않는다.</p><div class="data-sheet"><table><caption>외부 조인 뒤 팀별 남은 행과 집계된 id</caption><thead><tr><th scope="col">team</th><th scope="col">남은행</th><th scope="col">집계된id</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>0</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q37" data-answer="2"><legend>37. UNION ALL로 두 목록을 잇는다면 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT team FROM teams UNION ALL SELECT team FROM logs
+) t;</code></pre>
+<label><input type="radio" name="q37" value="1"><span>1. 11</span></label>
+<label><input type="radio" name="q37" value="2"><span>2. 12</span></label>
+<label><input type="radio" name="q37" value="3"><span>3. 14</span></label>
+<label><input type="radio" name="q37" value="4"><span>4. 10</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 12</strong></p><p>중복을 제거하지 않으므로 두 입력의 행 수를 더한다.</p><div class="data-sheet"><table><caption>중복을 포함해 이어 붙일 두 입력</caption><thead><tr><th scope="col">등록행</th><th scope="col">활동행</th></tr></thead><tbody><tr><td>4</td><td>8</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q38" data-answer="4"><legend>38. 원래 입력 표에서 아래 작업을 실행하면 몇 행이 남는가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>DELETE FROM logs WHERE pts&gt;22;
+SELECT COUNT(*) FROM logs;</code></pre>
+<label><input type="radio" name="q38" value="1"><span>1. 4</span></label>
+<label><input type="radio" name="q38" value="2"><span>2. 5</span></label>
+<label><input type="radio" name="q38" value="3"><span>3. 8</span></label>
+<label><input type="radio" name="q38" value="4"><span>4. 6</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 6</strong></p><p>기준을 초과한 행만 삭제한다. NULL 행은 비교가 TRUE가 아니어서 남는다. 조회값은 변경 전 8, 변경 후 6다.</p><div class="data-sheet"><table><caption>이 문장이 바꾼 행</caption><thead><tr><th scope="col">id</th><th scope="col">변경 전 pts</th><th scope="col">변경 후 pts</th></tr></thead><tbody><tr><td>4</td><td>23</td><td>행 없음</td></tr><tr><td>7</td><td>25</td><td>행 없음</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q39" data-answer="4"><legend>39. 괄호로 묶은 조건을 통과하는 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs
+WHERE (team=1 OR team=2) AND pts&gt;22;</code></pre>
+<label><input type="radio" name="q39" value="1"><span>1. 5</span></label>
+<label><input type="radio" name="q39" value="2"><span>2. 3</span></label>
+<label><input type="radio" name="q39" value="3"><span>3. 2</span></label>
+<label><input type="radio" name="q39" value="4"><span>4. 1</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 1</strong></p><p>팀 1과 2 중에서 점수가 기준을 초과한 행만 남는다. NULL과의 대소 비교는 UNKNOWN이다.</p><div class="data-sheet"><table><caption>두 팀에서 점수 조건까지 만족한 기록</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>4</td><td>2</td><td>23</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-3">이론서 3장 복습</a></p></details></article>
+<article class="question"><fieldset id="q40" data-answer="3"><legend>40. 같은 팀에서 서로 다른 두 기록을 짝지으면 몇 쌍인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs a JOIN logs b
+  ON a.team=b.team AND a.id&lt;b.id;</code></pre>
+<label><input type="radio" name="q40" value="1"><span>1. 16</span></label>
+<label><input type="radio" name="q40" value="2"><span>2. 14</span></label>
+<label><input type="radio" name="q40" value="3"><span>3. 12</span></label>
+<label><input type="radio" name="q40" value="4"><span>4. 15</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 12</strong></p><p>같은 팀의 앞선 id와 뒤의 id를 한 번씩 짝짓는다. 팀 크기가 n이면 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{n(n-1)}{2}</annotation></semantics></math></span>쌍이다.</p><div class="data-sheet"><table><caption>팀 크기로 계산한 중복 없는 쌍</caption><thead><tr><th scope="col">team</th><th scope="col">n</th><th scope="col">쌍</th></tr></thead><tbody><tr><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>4</td><td>6</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q41" data-answer="3"><legend>41. NULL을 포함한 제외 조건을 적용하면 몇 행인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs
+WHERE pts NOT IN (21, NULL);</code></pre>
+<label><input type="radio" name="q41" value="1"><span>1. 3</span></label>
+<label><input type="radio" name="q41" value="2"><span>2. 2</span></label>
+<label><input type="radio" name="q41" value="3"><span>3. 0</span></label>
+<label><input type="radio" name="q41" value="4"><span>4. 4</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 0</strong></p><p>일치하면 FALSE, 일치하지 않아도 NULL과의 비교로 UNKNOWN이다. WHERE를 통과하는 TRUE가 없다.</p><div class="data-sheet"><table><caption>각 행의 NOT IN 판정 · 0은 거짓(FALSE), NULL은 미정(UNKNOWN)</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">판정</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>NULL</td></tr><tr><td>2</td><td>NULL</td><td>NULL</td></tr><tr><td>3</td><td>21</td><td>0</td></tr><tr><td>4</td><td>23</td><td>NULL</td></tr><tr><td>5</td><td>21</td><td>0</td></tr><tr><td>6</td><td>NULL</td><td>NULL</td></tr><tr><td>7</td><td>25</td><td>NULL</td></tr><tr><td>8</td><td>19</td><td>NULL</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q42" data-answer="1"><legend>42. 서로 다른 점수가 몇 종류인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(DISTINCT pts) FROM logs;</code></pre>
+<label><input type="radio" name="q42" value="1"><span>1. 4</span></label>
+<label><input type="radio" name="q42" value="2"><span>2. 6</span></label>
+<label><input type="radio" name="q42" value="3"><span>3. 5</span></label>
+<label><input type="radio" name="q42" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 4</strong></p><p>NULL을 빼고 같은 점수를 하나로 묶은 뒤 종류 수를 센다.</p><div class="data-sheet"><table><caption>NULL을 제외하고 같은 값끼리 묶은 결과</caption><thead><tr><th scope="col">pts</th><th scope="col">기록수</th></tr></thead><tbody><tr><td>19</td><td>2</td></tr><tr><td>21</td><td>2</td></tr><tr><td>23</td><td>1</td></tr><tr><td>25</td><td>1</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q43" data-answer="3"><legend>43. 결제와 좌석 차감이 함께 커밋되도록 한다. 관련 ACID 성질은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+
+<label><input type="radio" name="q43" value="1"><span>1. 영속성</span></label>
+<label><input type="radio" name="q43" value="2"><span>2. 격리성</span></label>
+<label><input type="radio" name="q43" value="3"><span>3. 원자성</span></label>
+<label><input type="radio" name="q43" value="4"><span>4. 일관성</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 원자성</strong></p><p>모두 실행 또는 모두 취소는 원자성, 간섭 제어는 격리성, 확정 기록 유지는 영속성, 제약을 지키는 상태 전이는 일관성이다.</p><p>이체 중 한쪽 계좌만 반영되면 원자성 문제, 다른 세션이 미확정 금액을 읽으면 격리 문제다. 같은 이체라도 장애가 난 시점과 관찰한 증상을 구별한다.</p><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q44" data-answer="2"><legend>44. 점수가 입력된 팀이 몇 개인가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT team FROM logs WHERE pts IS NOT NULL
+  GROUP BY team
+) t;</code></pre>
+<label><input type="radio" name="q44" value="1"><span>1. 3</span></label>
+<label><input type="radio" name="q44" value="2"><span>2. 2</span></label>
+<label><input type="radio" name="q44" value="3"><span>3. 0</span></label>
+<label><input type="radio" name="q44" value="4"><span>4. 5</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 2</strong></p><p>미입력 행을 제거한 뒤 팀별 한 행만 남긴다. 팀 번호의 최댓값과 팀 수는 별개다.</p><div class="data-sheet"><table><caption>점수가 있는 기록을 팀별로 묶은 결과</caption><thead><tr><th scope="col">team</th><th scope="col">입력건수</th></tr></thead><tbody><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-5">이론서 5장 복습</a></p></details></article>
+<article class="question"><fieldset id="q45" data-answer="3"><legend>45. 아래 두 문장을 순서대로 실행하면 마지막 조회값은?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>UPDATE logs SET pts=17 WHERE pts IS NULL;
+SELECT COUNT(pts) FROM logs;</code></pre>
+<label><input type="radio" name="q45" value="1"><span>1. 7</span></label>
+<label><input type="radio" name="q45" value="2"><span>2. 5</span></label>
+<label><input type="radio" name="q45" value="3"><span>3. 8</span></label>
+<label><input type="radio" name="q45" value="4"><span>4. 10</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 8</strong></p><p>미입력 점수를 모두 채우면 COUNT(pts)가 전체 행 수와 같아진다. 조회값은 변경 전 6, 변경 후 8다.</p><div class="data-sheet"><table><caption>이 문장이 바꾼 행</caption><thead><tr><th scope="col">id</th><th scope="col">변경 전 pts</th><th scope="col">변경 후 pts</th></tr></thead><tbody><tr><td>2</td><td>NULL</td><td>17</td></tr><tr><td>6</td><td>NULL</td><td>17</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-10">이론서 10장 복습</a></p></details></article>
+<article class="question"><fieldset id="q46" data-answer="3"><legend>46. 동일 팀 직전 기록이 있는 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(prev) FROM (
+  SELECT LAG(id) OVER (PARTITION BY team ORDER BY id)
+    AS prev FROM logs
+) t;</code></pre>
+<label><input type="radio" name="q46" value="1"><span>1. 10</span></label>
+<label><input type="radio" name="q46" value="2"><span>2. 4</span></label>
+<label><input type="radio" name="q46" value="3"><span>3. 6</span></label>
+<label><input type="radio" name="q46" value="4"><span>4. 8</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 6</strong></p><p>팀의 첫 행만 이전 id가 NULL이다. 전체 기록 수에서 등장한 팀 수를 빼도 된다.</p><div class="data-sheet"><table><caption>팀의 첫 행은 이전 id가 NULL</caption><thead><tr><th scope="col">team</th><th scope="col">id</th><th scope="col">이전id</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>NULL</td></tr><tr><td>2</td><td>2</td><td>1</td></tr><tr><td>2</td><td>4</td><td>2</td></tr><tr><td>2</td><td>8</td><td>4</td></tr><tr><td>3</td><td>3</td><td>NULL</td></tr><tr><td>3</td><td>5</td><td>3</td></tr><tr><td>3</td><td>6</td><td>5</td></tr><tr><td>3</td><td>7</td><td>6</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q47" data-answer="1"><legend>47. 활동 기록이 없는 등록 팀 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM teams t
+WHERE NOT EXISTS (SELECT 1 FROM logs l
+                  WHERE l.team=t.team);</code></pre>
+<label><input type="radio" name="q47" value="1"><span>1. 2</span></label>
+<label><input type="radio" name="q47" value="2"><span>2. 6</span></label>
+<label><input type="radio" name="q47" value="3"><span>3. 3</span></label>
+<label><input type="radio" name="q47" value="4"><span>4. 0</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>1번 · 2</strong></p><p>등록된 네 팀을 순회해 연결되는 기록이 하나도 없는 팀을 센다.</p><div class="data-sheet"><table><caption>팀마다 일치하는 실제 기록 수 · 0인 팀을 셈</caption><thead><tr><th scope="col">team</th><th scope="col">기록수</th></tr></thead><tbody><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>4</td></tr><tr><td>4</td><td>0</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q48" data-answer="2"><legend>48. 상위 두 점수 등급에 포함되는 행 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM (
+  SELECT DENSE_RANK() OVER (ORDER BY pts DESC) AS r
+  FROM logs WHERE pts IS NOT NULL
+) t WHERE r&lt;=2;</code></pre>
+<label><input type="radio" name="q48" value="1"><span>1. 6</span></label>
+<label><input type="radio" name="q48" value="2"><span>2. 2</span></label>
+<label><input type="radio" name="q48" value="3"><span>3. 5</span></label>
+<label><input type="radio" name="q48" value="4"><span>4. 4</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>2번 · 2</strong></p><p>서로 다른 상위 두 점수에 해당하는 모든 행을 센다. 행 수가 둘을 넘을 수 있다.</p><div class="data-sheet"><table><caption>점수 등급마다 차지하는 행 수</caption><thead><tr><th scope="col">pts</th><th scope="col">기록수</th><th scope="col">등급</th></tr></thead><tbody><tr><td>25</td><td>1</td><td>1</td></tr><tr><td>23</td><td>1</td><td>2</td></tr><tr><td>21</td><td>2</td><td>3</td></tr><tr><td>19</td><td>2</td><td>4</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-7">이론서 7장 복습</a></p></details></article>
+<article class="question"><fieldset id="q49" data-answer="4"><legend>49. 동일 팀 안에서 공동 최고점까지 포함한 기록 수는?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(*) FROM logs a
+WHERE pts=(SELECT MAX(b.pts) FROM logs b
+           WHERE b.team=a.team);</code></pre>
+<label><input type="radio" name="q49" value="1"><span>1. 6</span></label>
+<label><input type="radio" name="q49" value="2"><span>2. 0</span></label>
+<label><input type="radio" name="q49" value="3"><span>3. 1</span></label>
+<label><input type="radio" name="q49" value="4"><span>4. 2</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>4번 · 2</strong></p><p>바깥 행의 팀에 해당하는 최대 점수와 비교한다. 최고점 동률은 모두 남고 NULL은 매칭되지 않는다.</p><div class="data-sheet"><table><caption>자기 팀의 최댓값과 일치하는 행</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>7</td><td>3</td><td>25</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-6">이론서 6장 복습</a></p></details></article>
+<article class="question"><fieldset id="q50" data-answer="3"><legend>50. 선택한 점수를 집계에서 제외하면 몇 행이 집계되는가?</legend>
+<details><summary>이 세트의 입력 표 보기</summary><div class="data-sheet"><table><caption>체험관 활동 기록 · logs</caption><thead><tr><th scope="col">id</th><th scope="col">team</th><th scope="col">pts</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>19</td></tr><tr><td>2</td><td>2</td><td>NULL</td></tr><tr><td>3</td><td>3</td><td>21</td></tr><tr><td>4</td><td>2</td><td>23</td></tr><tr><td>5</td><td>3</td><td>21</td></tr><tr><td>6</td><td>3</td><td>NULL</td></tr><tr><td>7</td><td>3</td><td>25</td></tr><tr><td>8</td><td>2</td><td>19</td></tr></tbody></table></div><div class="data-sheet"><table><caption>등록 팀 · teams</caption><thead><tr><th scope="col">team</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table></div></details>
+<pre><code>SELECT COUNT(NULLIF(pts,19))
+FROM logs;</code></pre>
+<label><input type="radio" name="q50" value="1"><span>1. 1</span></label>
+<label><input type="radio" name="q50" value="2"><span>2. 8</span></label>
+<label><input type="radio" name="q50" value="3"><span>3. 4</span></label>
+<label><input type="radio" name="q50" value="4"><span>4. 3</span></label>
+</fieldset><details><summary>정답과 해설</summary><p><strong>3번 · 4</strong></p><p>NULLIF는 19점을 NULL로 바꾼다. 원래 미입력인 행과 새로 NULL이 된 행을 모두 제외한다.</p><div class="data-sheet"><table><caption>집계 직전의 값 · NULL은 세지 않음</caption><thead><tr><th scope="col">id</th><th scope="col">pts</th><th scope="col">집계값</th></tr></thead><tbody><tr><td>1</td><td>19</td><td>NULL</td></tr><tr><td>2</td><td>NULL</td><td>NULL</td></tr><tr><td>3</td><td>21</td><td>21</td></tr><tr><td>4</td><td>23</td><td>23</td></tr><tr><td>5</td><td>21</td><td>21</td></tr><tr><td>6</td><td>NULL</td><td>NULL</td></tr><tr><td>7</td><td>25</td><td>25</td></tr><tr><td>8</td><td>19</td><td>NULL</td></tr></tbody></table></div><p><a href="../sqld-theory.html#chapter-4">이론서 4장 복습</a></p></details></article>
+</section>
+<section id="grade"><h2>채점과 오답 복습</h2><button type="submit">50문항 채점</button><p class="results" id="result" role="status" tabindex="-1"></p><p><a href="../sqld-theory.html">관련 이론서</a> · <a href="../mock-sets.html#sqld">다른 세트 선택</a></p></section></form></main>
+<footer><div class="wrap reading"><a href="../mock-sets.html">모의 세트 목록</a> · <a href="../index.html">공부책 홈</a></div></footer></body></html>

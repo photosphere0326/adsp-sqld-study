@@ -126,3 +126,37 @@ footer { border-top: 1px solid var(--line); padding: .6rem 0 max(1rem, env(safe-
 .question-data { margin-bottom: .6rem; }
 
 .round-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.1rem; }
+
+.review-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin-top: .6rem; }
+.review-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+
+/* Native MathML keeps fractions and roots legible at the reader's text size. */
+.katex { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; padding: .12em .08em; }
+.katex math { font-size: 1.08em; }
+.study-figure { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.study-figure figcaption { color: var(--ink); font-weight: 700; margin-bottom: .8rem; }
+.study-figure p { margin: .65rem 0 0; }
+.study-figure .data-sheet { margin: .4rem 0; padding: 0; border: 0; }
+.step-flow { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--blue); }
+.step-flow li { position: relative; margin: .6rem 0 .6rem .95rem; }
+.step-flow li::before { content: ''; position: absolute; left: -1.25rem; top: .65rem; border-radius: 50%; width: .5rem; height: .5rem; background: var(--blue); }
+.step-flow strong, .step-flow span { display: block; }
+.step-flow span { color: var(--muted); }
+.plot-bars > div { display: grid; grid-template-columns: minmax(6ch, 1fr) minmax(4ch, 2fr) 4ch; gap: .5rem; align-items: center; }
+.plot-bars i { width: var(--length); height: .65rem; border-radius: 3px; background: var(--blue); }
+.study-figure svg { width: 100%; height: auto; max-width: 34rem; display: block; margin: auto; }
+.study-figure .tick { fill: var(--ink); font: 14px system-ui,sans-serif; }
+.study-figure .axis { fill: none; stroke: var(--muted); }
+.study-figure .series { stroke: var(--blue); }
+.study-figure .point { fill: var(--blue); }
+.switch-options { display: flex; gap: .5rem; flex-wrap: wrap; }
+.switch-options label { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 8px; }
+.switch-options label:has(:checked) { border-color: var(--blue); color: var(--blue); }
+.view-switch:has(input[value="0"]:checked) .opt-1, .view-switch:has(input[value="1"]:checked) .opt-0 { display: none; }
+.selected-cell { display: inline-block; padding: 0 .45rem; border: 1px solid var(--blue); border-radius: 5px; color: var(--blue); }
+.figure-arrow { color: var(--muted); text-align: center; }
+@media print {
+  .study-figure { break-inside: avoid; }
+  .view-switch .view-option { display: block !important; }
+  .switch-options { display: none; }
+}
